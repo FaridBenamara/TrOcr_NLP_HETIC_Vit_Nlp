@@ -1,0 +1,38 @@
+# Configuration unique du pipeline (Volet 1 HTR + Volet 2 NLP).
+# Toutes les exécutions sont pilotées par ce fichier (reproductibilité).
+
+seed: 42
+
+data:
+  repo: "CATMuS/medieval"        # sous-ensemble français filtré (L-Fre*)
+  manifest: "data/manifest.json"
+
+model:
+  base: "microsoft/trocr-base-handwritten"
+  lora_r: 16                     # 16 (référence) ou 32 (variante + augmentation)
+  lora_alpha: 32
+
+train:
+  epochs: 3
+  batch: 16
+  lr: 1.0e-4
+  warmup: 0.05
+  eval_steps: 1500
+  n_val: 300
+  bf16: true
+  output_dir: "ckpts"
+  save_dir: "trocr-fr-lora"
+
+eval:
+  n_test: 500                    # échantillon du test scellé (mettre -1 pour tout)
+  bootstrap: 1000
+  batch: 16
+
+contract:
+  n: 300                         # nb de lignes exportées dans le data contract
+  out: "dataset_nlp/dataset_nlp.json"
+
+nlp:
+  seuil_confiance: 0.70          # correction caractère sous ce seuil
+  mlm_model: "almanach/camembert-base"   # ou un CamemBERT médiéval
+  pos_lang: "frm"                # stanza moyen français
