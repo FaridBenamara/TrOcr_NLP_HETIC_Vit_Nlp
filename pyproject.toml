@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trocr-nlp-hetic"
+version = "0.1.0"
+description = "Pipeline HTR (TrOCR/ViT + LoRA) et NLP (normalisation, NER, POS, graphe, TEI) pour manuscrits médiévaux français — CATMuS Medieval. Projet MD5, HETIC."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Équipe MD5 HETIC" }]
+keywords = ["HTR", "TrOCR", "ViT", "LoRA", "NLP", "NER", "TEI", "CATMuS", "medieval", "digital-humanities"]
+
+# Cœur CPU : suffit pour tout le Volet 2 NLP (règles) + les tests.
+dependencies = [
+  "numpy>=1.26,<3",
+  "opencv-python-headless>=4.8",
+  "scikit-image>=0.22",
+  "pillow>=10",
+  "editdistance==0.8.1",
+  "jiwer==4.0.0",
+  "jsonschema>=4.21",
+  "lxml>=5.1",
+  "networkx>=3.2",
+  "pyyaml>=6.0",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+# Entraînement / inférence TrOCR (pile figée ; torch fourni par l'environnement GPU).
+train = [
+  "transformers==4.46.3",
+  "datasets==3.1.0",
+  "peft==0.13.2",
+  "accelerate==1.1.1",
+]
+# NLP avancé : POS stanza, évaluation NER seqeval, MLM (transformers déjà dans train).
+nlp = ["stanza>=1.8", "seqeval>=1.2.2"]
+# Segmentation de lignes de qualité (baselines + polygones).
+kraken = ["kraken>=5.2"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+trocr = "trocr_nlp.cli.run_htr:main"       # prepare / train / evaluate / contract
+trocr-nlp = "trocr_nlp.cli.run_nlp:main"   # pipeline NLP sur le data contract
+
+[project.urls]
+Repository = "local"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

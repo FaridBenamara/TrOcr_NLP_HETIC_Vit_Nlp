@@ -1,0 +1,26 @@
+# Reproductibilité : versions figées de la pile d'entraînement (prouvées sur A100).
+# Installation recommandée : pip install -e ".[dev,nlp]"  puis  pip install -e ".[train]"
+# torch n'est PAS épinglé ici : garder le build CUDA de l'environnement (Colab/local GPU).
+
+# Cœur CPU (Volet 2 NLP + tests)
+numpy>=1.26,<3
+opencv-python-headless>=4.8
+scikit-image>=0.22
+pillow>=10
+editdistance==0.8.1
+jiwer==4.0.0
+jsonschema>=4.21
+lxml>=5.1
+networkx>=3.2
+pyyaml>=6.0
+matplotlib>=3.8
+
+# Entraînement / inférence TrOCR (pile figée)
+transformers==4.46.3
+datasets==3.1.0
+peft==0.13.2
+accelerate==1.1.1
+
+# NLP avancé
+stanza>=1.8
+seqeval>=1.2.2

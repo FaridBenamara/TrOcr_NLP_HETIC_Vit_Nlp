@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Environnements
+.venv/
+venv/
+env/
+
+# Modèles / checkpoints lourds (HuggingFace + lien, pas dans git)
+*.pt
+*.bin
+*.safetensors
+*.mlmodel
+ckpts/
+ckpts_r32/
+trocr-fr-lora*/
+
+# Données volumineuses / caches
+.cache/
+data/*.arrow
+*.parquet
+
+# Sorties générées
+outputs/
+segmentations/*.jpg
+segmentations/*.png
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
