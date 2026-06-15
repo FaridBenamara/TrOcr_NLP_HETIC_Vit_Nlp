@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}\geometry{margin=2cm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title{Transcription automatique et analyse linguistique de manuscrits\\
+médiévaux français : un pipeline HTR (TrOCR+LoRA) et NLP reproductible}
+\author{Farid Benamara \and Ouassim Megrad \and Abdennour Touat \and Khaled Sellani\\
+\small Master Data/IA --- HETIC --- Projet MD5 (Vision par ordinateur \& NLP)}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Nous présentons un pipeline complet et reproductible de traitement de manuscrits
+médiévaux français, du pixel au sens. Le volet vision (HTR) fine-tune
+\texttt{trocr-base-handwritten} par LoRA sur le sous-ensemble français du corpus
+CATMuS Medieval et atteint un \textbf{CER de 13,46\,\%} (IC 95\,\% bootstrap
+$[12{,}70\,;14{,}28]$) sur un test scellé, contre 76,7\,\% pour le modèle générique
+--- une division du taux d'erreur par 5,7. Le volet NLP ingère un \emph{data contract}
+JSON portant, par caractère, la confiance et des candidats alternatifs, et enchaîne
+normalisation par règles, correction guidée par la confiance, reconnaissance d'entités
+(schéma BIO), extraction de relations, graphe de connaissances et export TEI. En
+l'absence de vérité terrain sur les manuscrits BnF, nous évaluons l'apport de chaque
+étape par une méthode de \emph{CER relatif} entre versions successives. Le code, les
+tests et les données de reproduction sont fournis.
+\end{abstract}
+
+\section{Introduction}
+Les bibliothèques patrimoniales ont numérisé des centaines de milliers de pages, mais
+une image n'est pas un texte : sans transcription, ni recherche plein texte ni analyse.
+La transcription manuelle par des paléographes ($\sim$50~euros/h) ne passe pas à
+l'échelle. Nous montrons comment, à partir d'un corpus de vérité terrain existant
+(CATMuS Medieval), on obtient une transcription automatique exploitable, puis une
+analyse linguistique, avec une exigence de reproductibilité et d'honnêteté sur les
+limites. Nos contributions : (i)~un pipeline HTR TrOCR+LoRA validé ($<15\,\%$ CER) ;
+(ii)~un \emph{data contract} calibré (confiance et candidats par caractère) ; (iii)~un
+volet NLP dont la correction exploite ce signal ; (iv)~une évaluation relative sans
+vérité terrain.
+
+\section{État de l'art}
+Deux familles d'architectures HTR dominent : les moteurs CTC/CRNN (Kraken) et les
+transformeurs encodeur–décodeur (TrOCR). Les corpus médiévaux de référence (CREMMA,
+CATMuS) fournissent des lignes transcrites normalisées. Les métriques usuelles sont le
+CER et le WER, complétées par des intervalles de confiance (bootstrap) et le test de
+McNemar pour comparer deux variantes. Côté NLP historique, CamemBERT et ses variantes
+médiévales (D'AlemBERT) servent à la normalisation contextuelle et à la NER.
+
+\section{Données}
+CATMuS Medieval, filtré sur le français (fichiers \texttt{L-Fre*}), splits officiels :
+49\,201 (train) / 2\,712 (validation) / 4\,135 (test). Convention semi-diplomatique,
+abréviations conservées, normalisation Unicode NFC. Le train est scellé par un
+hachage SHA-256 ; toutes les évaluations utilisent le test scellé, jamais vu pendant le
+développement. \textbf{Biais} : sur-représentation des XIIIe--XVe siècles et de
+l'écriture \emph{Textualis}.
+
+\section{Méthodes}
+\paragraph{Prétraitement.} Correction d'inclinaison par maximisation de la variance du
+profil horizontal, CLAHE (contraste local), binarisation de Sauvola (fonds non
+uniformes).
+\paragraph{Segmentation.} Lignes par projection (repli) ou Kraken BLLA (baselines et
+polygones, export PAGE XML).
+\paragraph{HTR.} \texttt{trocr-base-handwritten} adapté par LoRA ($r=16$, $\alpha=32$,
+0,63\,\% des paramètres), 3 époques, \texttt{lr}~$10^{-4}$, bf16, sur une A100.
+\paragraph{Data contract.} Chaque ligne porte texte, polygone, confiance globale et
+\emph{par caractère}, candidats alternatifs par caractère et un drapeau
+\texttt{needs\_review} calibré (seuil 0,70).
+\paragraph{NLP.} Normalisation par règles (NFC, u/v, i/j, s long, abréviations) ;
+correction guidée par la confiance (candidats caractère validés par le lexique, puis
+correction lexicale avec re-scoring MLM optionnel) ; NER BIO (gazetteer/règles, ou
+CamemBERT médiéval avec alignement $-100$ des sous-tokens) ; relations par règles ;
+graphe NetworkX ; export TEI.
+
+\section{Résultats}
+\begin{table}[h]\centering
+\begin{tabular}{lccc}
+\toprule
+Indicateur (test scellé, $n{=}500$) & Valeur & Seuil & Statut\\
+\midrule
+CER & 13,46\,\% (IC $[12{,}70;14{,}28]$) & $<15\,\%$ & atteint\\
+WER & 43,80\,\% & $<25\,\%$ & à améliorer\\
+\texttt{needs\_review} (seuil 0,70) & 18,7\,\% & $<20\,\%$ & atteint\\
+Baseline (sans fine-tuning) & 76,7\,\% & --- & référence\\
+\bottomrule
+\end{tabular}
+\caption{Performances HTR. Le fine-tuning divise le CER par 5,7.}
+\end{table}
+
+La confiance par ligne est fortement corrélée à l'erreur ($r=-0{,}775$) : relire les
+18,7\,\% de lignes signalées capture l'essentiel des erreurs (CER 35,5\,\% sur les
+lignes signalées contre 13,4\,\% sinon). Le volet NLP est évalué par CER relatif entre
+versions (brut $\rightarrow$ normalisé $\rightarrow$ corrigé), objectivant l'apport de
+chaque étape.
+
+\section{Discussion}
+Le maillon faible n'est pas le HTR mais la segmentation page-entière (la projection se
+dégrade sur les fonds denses), d'où le passage prévu à Kraken BLLA. Le WER élevé est
+cohérent avec le médiéval. Notre encodeur visuel généralise au-delà du français
+(lecture partielle de gothique allemande sur le Codex Manesse), signe d'une séparation
+perception/langue.
+
+\section{Conclusion et travaux futurs}
+Le pipeline livre un texte fidèle, localisé et calibré, matière première du volet NLP.
+Perspectives : Kraken BLLA + mesure d'IoU, run $r=32$ avec augmentation (McNemar),
+fine-tuning CamemBERT médiéval pour la NER, publication du modèle sur HuggingFace.
+
+\section*{Reproductibilité}
+Code, tests \texttt{pytest}, dépendances figées et SHA-256 du train fournis. Seed 42.
+
+\begin{thebibliography}{9}
+\bibitem{trocr} Li et al., \emph{TrOCR: Transformer-based OCR with Pre-trained Models}, 2021.
+\bibitem{lora} Hu et al., \emph{LoRA: Low-Rank Adaptation of Large Language Models}, 2021.
+\bibitem{catmus} Clérice et al., \emph{CATMuS Medieval}, 2024.
+\bibitem{kraken} Kiessling, \emph{Kraken: a universal HTR engine}, 2019.
+\bibitem{camembert} Martin et al., \emph{CamemBERT}, 2020.
+\end{thebibliography}
+
+\end{document}
