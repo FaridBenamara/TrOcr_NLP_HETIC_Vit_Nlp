@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15">
+  <Metadata>
+    <Creator>htr-catmus-french-2026</Creator>
+  </Metadata>
+  <Page imageFilename="page_demo.jpg" imageWidth="1429" imageHeight="1489">
+    <TextRegion id="r0">
+      <Coords points="0,0 1429,0 1429,1489 0,1489"/>
+      <TextLine id="line_0000">
+        <Coords points="0,15 1428,15 1428,33 0,33"/>
+        <Baseline points="0,33 1428,33"/>
+        <TextEquiv conf="0.554">
+          <Unicode>Li</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0001">
+        <Coords points="0,46 1428,46 1428,94 0,94"/>
+        <Baseline points="0,94 1428,94"/>
+        <TextEquiv conf="0.598">
+          <Unicode>o rame nele uꝰ peti que aan nauras entant</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0002">
+        <Coords points="0,103 1428,103 1428,115 0,115"/>
+        <Baseline points="0,115 1428,115"/>
+        <TextEquiv conf="0.334">
+          <Unicode>⁊. DALL</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0003">
+        <Coords points="0,128 1428,128 1428,153 0,153"/>
+        <Baseline points="0,153 1428,153"/>
+        <TextEquiv conf="0.310">
+          <Unicode>MQU POT</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0004">
+        <Coords points="0,165 1428,165 1428,214 0,214"/>
+        <Baseline points="0,214 1428,214"/>
+        <TextEquiv conf="0.558">
+          <Unicode>uenore de uen leonur celeste. Que puis as chi</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0005">
+        <Coords points="0,226 1428,226 1428,248 0,248"/>
+        <Baseline points="0,248 1428,248"/>
+        <TextEquiv conf="0.324">
+          <Unicode>⁊. LORI</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0006">
+        <Coords points="0,261 1428,261 1428,283 0,283"/>
+        <Baseline points="0,283 1428,283"/>
+        <TextEquiv conf="0.578">
+          <Unicode>ꝯii</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0007">
+        <Coords points="0,296 1428,296 1428,343 0,343"/>
+        <Baseline points="0,343 1428,343"/>
+        <TextEquiv conf="0.499">
+          <Unicode>tirelement. Le uoua. Aert ceuettener.</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0008">
+        <Coords points="0,357 1428,357 1428,373 0,373"/>
+        <Baseline points="0,373 1428,373"/>
+        <TextEquiv conf="0.293">
+          <Unicode>LORILORLA</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0009">
+        <Coords points="0,386 1428,386 1428,399 0,399"/>
+        <Baseline points="0,399 1428,399"/>
+        <TextEquiv conf="0.510">
+          <Unicode>511</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0010">
+        <Coords points="0,419 1428,419 1428,462 0,462"/>
+        <Baseline points="0,462 1428,462"/>
+        <TextEquiv conf="0.214">
+          <Unicode>guardis de la de de de de de de de</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0011">
+        <Coords points="0,479 1428,479 1428,500 0,500"/>
+        <Baseline points="0,500 1428,500"/>
+        <TextEquiv conf="0.361">
+          <Unicode>⁊ ꝑ. a la</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0012">
+        <Coords points="0,513 1428,513 1428,527 0,527"/>
+        <Baseline points="0,527 1428,527"/>
+        <TextEquiv conf="0.367">
+          <Unicode>maurõt</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0013">
+        <Coords points="0,538 1428,538 1428,588 0,588"/>
+        <Baseline points="0,588 1428,588"/>
+        <TextEquiv conf="0.608">
+          <Unicode>nooetarant. ⁊ uo la unices de muit hait</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0014">
+        <Coords points="0,598 1428,598 1428,620 0,620"/>
+        <Baseline points="0,620 1428,620"/>
+        <TextEquiv conf="0.526">
+          <Unicode>PL</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0015">
+        <Coords points="0,633 1428,633 1428,650 0,650"/>
+        <Baseline points="0,650 1428,650"/>
+        <TextEquiv conf="0.374">
+          <Unicode>mour</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0016">
+        <Coords points="0,663 1428,663 1428,712 0,712"/>
+        <Baseline points="0,712 1428,712"/>
+        <TextEquiv conf="0.472">
+          <Unicode>enemer. Auoe teroule ai eumbrit oen deicio .</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0017">
+        <Coords points="0,723 1428,723 1428,739 0,739"/>
+        <Baseline points="0,739 1428,739"/>
+        <TextEquiv conf="0.638">
+          <Unicode>LA</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0018">
+        <Coords points="0,752 1428,752 1428,770 0,770"/>
+        <Baseline points="0,770 1428,770"/>
+        <TextEquiv conf="0.440">
+          <Unicode>m.uii</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0019">
+        <Coords points="0,783 1428,783 1428,832 0,832"/>
+        <Baseline points="0,832 1428,832"/>
+        <TextEquiv conf="0.546">
+          <Unicode>o ai de cei blait ne uoitter le trent. Se nir en uit</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0020">
+        <Coords points="0,849 1428,849 1428,866 0,866"/>
+        <Baseline points="0,866 1428,866"/>
+        <TextEquiv conf="0.521">
+          <Unicode>LOR</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0021">
+        <Coords points="0,879 1428,879 1428,900 0,900"/>
+        <Baseline points="0,900 1428,900"/>
+        <TextEquiv conf="0.679">
+          <Unicode>mmm</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0022">
+        <Coords points="0,914 1428,914 1428,963 0,963"/>
+        <Baseline points="0,963 1428,963"/>
+        <TextEquiv conf="0.635">
+          <Unicode>a oeu alun talent. Uiant le nurbaria et uo</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0023">
+        <Coords points="0,975 1428,975 1428,996 0,996"/>
+        <Baseline points="0,996 1428,996"/>
+        <TextEquiv conf="0.275">
+          <Unicode>⁯. aracant</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0024">
+        <Coords points="0,1009 1428,1009 1428,1031 0,1031"/>
+        <Baseline points="0,1031 1428,1031"/>
+        <TextEquiv conf="0.388">
+          <Unicode>mure</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0025">
+        <Coords points="0,1044 1428,1044 1428,1093 0,1093"/>
+        <Baseline points="0,1093 1428,1093"/>
+        <TextEquiv conf="0.428">
+          <Unicode>dulner a lui maant que manche ille a un</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0026">
+        <Coords points="0,1099 1428,1099 1428,1121 0,1121"/>
+        <Baseline points="0,1121 1428,1121"/>
+        <TextEquiv conf="0.456">
+          <Unicode>⁯. L ꝑ</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0027">
+        <Coords points="0,1135 1428,1135 1428,1153 0,1153"/>
+        <Baseline points="0,1153 1428,1153"/>
+        <TextEquiv conf="0.393">
+          <Unicode>MICH</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0028">
+        <Coords points="0,1166 1428,1166 1428,1211 0,1211"/>
+        <Baseline points="0,1211 1428,1211"/>
+        <TextEquiv conf="0.456">
+          <Unicode>la camore de ke̾etrer tourer</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0029">
+        <Coords points="0,1219 1428,1219 1428,1234 0,1234"/>
+        <Baseline points="0,1234 1428,1234"/>
+        <TextEquiv conf="0.399">
+          <Unicode>LOR</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0030">
+        <Coords points="0,1248 1428,1248 1428,1273 0,1273"/>
+        <Baseline points="0,1273 1428,1273"/>
+        <TextEquiv conf="0.518">
+          <Unicode>Room</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0031">
+        <Coords points="0,1281 1428,1281 1428,1329 0,1329"/>
+        <Baseline points="0,1329 1428,1329"/>
+        <TextEquiv conf="0.524">
+          <Unicode>q uant unt leut escuarda la poucele ou̾me lire</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0032">
+        <Coords points="0,1334 1428,1334 1428,1353 0,1353"/>
+        <Baseline points="0,1353 1428,1353"/>
+        <TextEquiv conf="0.274">
+          <Unicode>⁊.. si a</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0033">
+        <Coords points="0,1366 1428,1366 1428,1385 0,1385"/>
+        <Baseline points="0,1385 1428,1385"/>
+        <TextEquiv conf="0.627">
+          <Unicode>mmm</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0034">
+        <Coords points="0,1398 1428,1398 1428,1442 0,1442"/>
+        <Baseline points="0,1442 1428,1442"/>
+        <TextEquiv conf="0.536">
+          <Unicode>beale crietez et alane.La euoit femme</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0035">
+        <Coords points="0,1450 1428,1450 1428,1473 0,1473"/>
+        <Baseline points="0,1473 1428,1473"/>
+        <TextEquiv conf="0.399">
+          <Unicode>.55</Unicode>
+        </TextEquiv>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>

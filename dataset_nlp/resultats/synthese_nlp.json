@@ -1,0 +1,32 @@
+{
+  "n_lignes": 300,
+  "courbe_cer": [
+    {
+      "version": "brut",
+      "cer_vs_brut": 0.0,
+      "cer_vs_precedent": 0.0
+    },
+    {
+      "version": "normalise",
+      "cer_vs_brut": 0.00017165908505707665,
+      "cer_vs_precedent": 0.00017165908505707665
+    },
+    {
+      "version": "corrige",
+      "cer_vs_brut": 0.06797699768260235,
+      "cer_vs_precedent": 0.06789116814007382
+    }
+  ],
+  "n_entites": 139,
+  "n_relations": 1,
+  "n_lignes_corrigees": 244,
+  "stats_graphe": {
+    "n_noeuds": 75,
+    "n_aretes": 1,
+    "types": {
+      "PER": 71,
+      "TITLE": 4
+    },
+    "noeud_plus_connecte": "Si"
+  }
+}

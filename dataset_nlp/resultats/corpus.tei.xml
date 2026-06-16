@@ -1,0 +1,320 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Transcription HTR — corpus médiéval français</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>TrOcr_NLP_HETIC — projet MD5</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p>CATMuS Medieval (français), transcription automatique TrOCR.</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>Q uant ueit li pere que mais naurad enfant.</p>
+      <p>mere de sui seguur celeste. <persName>Que</persName> plus ad li</p>
+      <p>isnelement. <persName>Ia</persName> lespusa. ¶ alens gentement.</p>
+      <p>guarins <persName>Quin</persName> fait d��tent clempere setuist</p>
+      <p>noble grant. <persName>I</persName> ud la pulcele de mult al</p>
+      <p>culchier. aun respunc al quant deu del cel.</p>
+      <p>m mais de cel fait ne uolfist il neient. ne tut en tut</p>
+      <p>a deu a sun tant. <persName>Quant</persName> le nir pas e fu</p>
+      <p>dumer a sun quant. <roleName>duc</roleName> li aplaide fille aun</p>
+      <p>sa chambre d sa gentil mullier.</p>
+      <p>Quant uit le lit esguarda la pulcele. <persName>Ornic</persName> li re</p>
+      <p>pere que et en auant. <persName>Ia</persName> uolt femme</p>
+      <p>casemblement. <persName>Quanque</persName> unt afaire fait mlt��</p>
+      <p>en que tute bien terreste. <persName>Od��s</persName> distil si grant</p>
+      <p>tu ammie. se dist li pere filz kar te uait</p>
+      <p>en unt li <roleName>duc���</roleName> parle. <persName>Pur</persName> lur enfant quin</p>
+      <p>pechie ma. tens. <persName>Se</persName> or ne menfluz or chier</p>
+      <p>pere</p>
+      <p>adaparlet. <persName>La</persName> porte uie u prist mlt�� ablasmet.</p>
+      <p>orent amdui rume. d�� nz aleris laprent</p>
+      <p>Ne ho��st u enter fun pert pur chier ��� uait en</p>
+      <p>la</p>
+      <p>f or aleris que il parainsa tant. d une se pur</p>
+      <p>ot plus enfant sil mult en c��uierte. t ensemble</p>
+      <p>tant que il sen fait turnez. or mei pulcele</p>
+      <p>que tie��enperde. <persName>Quant</persName> en la chambre fure��t</p>
+      <p>d e la celeste li muistra ueit. <persName>Kar</persName> lui iert</p>
+      <p>isoient ensemble. <persName>II</persName> ment le pere de lur</p>
+      <p>parente. fille aun une de rume la cite.</p>
+      <p>que cil le uoldrent honutrer. <persName>Certes</persName> dist il</p>
+      <p>lessample par trestut cel mais. <persName>Que</persName> cele</p>
+      <p>ueit alarine lisers deu uint errant.</p>
+      <p>uenir une deu dist lumagene fai</p>
+      <p>enter. <persName>De</persName> cel dumer ne uolt estre encun</p>
+      <p>d enz alens encuntra un chalant.</p>
+      <p>orent ne purrien ki uue.Ouant tut</p>
+      <p>pur sue amur parler. <persName>Al</persName> seruitur qui</p>
+      <p>turner. ne de saint guise. <persName>Pur</persName> or ne par</p>
+      <p>lume deu uenir. t n cest mustier kar il sa</p>
+      <p>seruot a lalter.Ce dist lumagene fai</p>
+      <p>lumagene parle pur aleris. trestut le</p>
+      <p>iert que de �s fust mere. <persName>I</persName> uant ueit</p>
+      <p>al e ..ii e�� est��</p>
+      <p>Orent le uant laissent curre par mer.</p>
+      <p>tut lme��,galmagene al mustier.</p>
+      <p>enurent li grant e l��spetez. <persName>Et</persName> tut li pere</p>
+      <p>querre fait le al mustier liosis. <persName>Et</persName> ���t uus</p>
+      <p>d eserunz e est dignes. enter en paredis dist partiz</p>
+      <p>re l a uit sen fui anceis la uirney</p>
+      <p>cors el dayine deu seruise. de deu ne uoldra</p>
+      <p>la</p>
+      <p>i cel saint hume dunt li me ne li dist.</p>
+      <p>C ere distil ie nel sai enter chier. <persName>Respunc</persName></p>
+      <p>lumagene ce est cil qui lo:q��iet.Cil le uait</p>
+      <p>de��hisuois. deporter. <persName>Si</persName> estre uis sai cure.</p>
+      <p>fun cors iad si aturne. <persName>Que</persName> ia sun uol ne</p>
+      <p>estre de la cite. <persName>Dun:</persName> fist une lumagene</p>
+      <p>e il le uait querre mais il nel se choisir.</p>
+      <p>se</p>
+      <p>pafiner. ad sun de quanque il uoit du</p>
+      <p>N en iad qui sempres uient auant. il par</p>
+      <p>et ���rae��x. <persName>Mais</persName> ce ne uolt que sa mere le se</p>
+      <p>en pire��t direrz. que le degre uilgist</p>
+      <p>uient le uirent le��f pose ��� li peye��e le uoit</p>
+      <p>p��� la la la dulugriseo��te <persName>Par</persName> ne guise</p>
+      <p>b</p>
+      <p>pur ma <persName>Fre</persName> aleris <persName>Se</persName> duna uus qui</p>
+      <p>repose.Iat li aporte quanque b��uit��t agree</p>
+      <p>quanque tu as requis. <persName>Lit</persName> e porta�� e par</p>
+      <p>nel demanderent. <persName>L</persName> mels hum. uoit ne</p>
+      <p>sernant.kil me guardast ie len tereie grant</p>
+      <p>sur la ne. <persName>La</persName> le prist lui del relief</p>
+      <p>Que pur mult chose len prusse ia blasurer.</p>
+      <p>grant duel ��� mener.E de lur filz tant</p>
+      <p>dreit sun le degre. <persName>Fait</persName> li sun lit u il seit</p>
+      <p>ga��t est�� d��mere��e. <persName>Si</persName> uient feis les tut</p>
+      <p>195</p>
+      <p>de dulur. fait purdeu par me p�� sue aun</p>
+      <p>se�� poe��t lassex. d ai alens les ueit dumer</p>
+      <p>q uant sis pert ot parler de sun filz. ���orent</p>
+      <p>unques nelainserent. <persName>Il</persName> ne burdist ne il</p>
+      <p>195</p>
+      <p>rai dist il a tun cuinant. <persName>Li</persName> le mena</p>
+      <p>tendrement plurer.I risket par lui ne</p>
+      <p>si la de sa rai�� fist sun���. <persName>Pur</persName> amur deu</p>
+      <p>ose���ce. <persName>A</persName> grant dulur. ��� uit a sul deu e��</p>
+      <p>.t. y ere sun se pur ne se uolt mal mere.</p>
+      <p>e par e il li deus dist il kar guise un</p>
+      <p>focunoite. del saint baptisine uint fait ie</p>
+      <p>f ud baptizez si ot num aler. kilot porte</p>
+      <p>parama tant. fu bone li siecles iamais iert</p>
+      <p>P uis icel tens que deus nus uint aler. les</p>
+      <p>sa dulur. <persName>Ia</persName> mais mer tel cu fu asancessur</p>
+      <p>kar feis iert e iustise e�� amur. <persName>Si</persName> iert creance</p>
+      <p>cors fu li siecles al cens anciemqir.</p>
+      <p>uaillant e humiree. <persName>Des</persName> mels gentils de tute</p>
+      <p>me la cite. <persName>Riches</persName> une fu de grant nobilite.</p>
+      <p>cel partun cumandement. <persName>Enfant</persName> nus</p>
+      <p>dune ki seit a tun talcint. <persName>Tant</persName> le preere��t</p>
+      <p>P pur cens li des seit filz uol par b��as.</p>
+      <p>la duncre.Pins aueir neient ensemble lui��</p>
+      <p>dunt or madreu�� prz��s ut est que pere ad</p>
+      <p>le le dist. <persName>Tant</persName> prist altres q�� biensen fui</p>
+      <p>neient. <persName>Que</persName> enfant orent est lur enform��t.</p>
+      <p>declunant. <persName>Si</persName> est empirez tut sen uait remana��t</p>
+      <p>ancessu��s orent xpistiente. <persName>Si</persName> fu un <roleName>sire</roleName> en re</p>
+      <p>genere: <persName>Bel</persName> cum li ment se��urne ���uient.</p>
+      <p>uolentiers le dunz. <persName>P</persName> uis li bone pert a et co</p>
+      <p>par grant humilite. quant mullier duna</p>
+      <p>195</p>
+      <p>a l tens ne e al tens abraam. <persName>Ealte��zdb</persName> que des</p>
+      <p>c ���seminen issi ot min sis pere tens iert</p>
+      <p>del</p>
+      <p>dune del mels li dunc pere. <persName>Sur</persName> tui�� les</p>
+      <p>Deu en apeleut amdui parfitement. dreit del</p>
+      <p>s uaillant. <persName>Fallis</persName> est li siecles. tut sen uait</p>
+      <p>pere lamad li emperere. <persName>Mullier</persName> li duna</p>
+      <p>QN115</p>
+      <p>ne��e��nt por et. <persName>Il</persName> les esguarde sil me al</p>
+      <p>hun. <persName>A</persName> nz ie deu que trestut lui par</p>
+      <p>co</p>
+      <p>tant fust</p>
+      <p>par la est. <persName>Ne</persName> sen curre ne il ne en</p>
+      <p>u il ad deu tant. puet mer ne seit</p>
+      <p>q�� il que deu que trestut min ne</p>
+      <p>le d��ment sa porte. <persName>Lisers</persName> sun pere qui en</p>
+      <p>tendrement poures. <persName>Trestut</persName> par lui. un q��s</p>
+      <p>bricun. <persName>La</persName> uie li gen��tent mulleut sun</p>
+      <p>t apeles dunt lescharmsseut sil tieuent pur</p>
+      <p>Grabacuti. a ne se cirruce cil saiucsimes</p>
+      <p>la mais fr��me��see. <persName>Les</persName> lauerires li gereur</p>
+      <p>aparissant. ¶ se le uirent el pere e la</p>
+      <p>que le degre il dist cu��meite. il deduist</p>
+      <p>duri.t. <persName>Par</persName> sa mer q��digne neient quil dunt.</p>
+      <p>prere.e la pulcele unques ne lauiserent.</p>
+      <p>hum ne le les sun. a aun. <persName>Fors</persName> sul le lit</p>
+      <p>uoit mils hun aparceuart. <persName>Ne</persName> mils</p>
+      <p>Il une cuiuersat dist dizzeuit enz. <persName>N</persName> el</p>
+      <p>fait huintresoq��q��ntle�� cuntree�� <persName>Souuent</persName> le</p>
+      <p>Li a li fu pl dunt�� ele</p>
+      <p>ii</p>
+      <p>cunsurer. <persName>Ma</persName> sun quil facent tut est</p>
+      <p>plurent e uil��t le chuluferent. <persName>Quueutes</persName></p>
+      <p>pere lur uit del demenex.Ede dulur mlt��</p>
+      <p>cors penezant�� li agrieue bele enferinete.</p>
+      <p>fait</p>
+      <p>a dent durete. orent dreit aun une si sun</p>
+      <p>N e cil dun ere une ne li demanderent. une</p>
+      <p>aporte. pur le depart ment ne len remest.</p>
+      <p>est fors del chambre sun ���dreiela len fuit fors</p>
+      <p>uoit encumbrez.u uant fun aueir tut lur</p>
+      <p>enter. <persName>A</persName> une sun prist si est enz poitrer</p>
+      <p>leece reuert grant tristur. quant sa rai</p>
+      <p>dent ha porte salirete. saint mais li.</p>
+      <p>d neient lur <roleName>sire</roleName> laisient curre en nir.</p>
+      <p>porta damiede. <persName>Tui</persName> sun dreit que il ad</p>
+      <p>saint��. reit l almosue quant de la grant.</p>
+      <p>sun li ad cure mustier. <persName>Dunc</persName> li duna les tens</p>
+      <p>O une sen ala en sis la cite.Pur une ia</p>
+      <p>B a pristrent terre.u deus lur uolt dumer.</p>
+      <p>D reit ala riches une cite uolt bele. uie arrue</p>
+      <p>nir departchet <roleName>sire</roleName> les poures aa��x aleris</p>
+      <p>poures fille ot mer. de mal aueir ne se</p>
+      <p>cel bien a espirz. <persName>Li</persName> mis reenist de sun sue</p>
+      <p>estre que il seit de deu seguur ne cele . pas duel</p>
+      <p>detace sa cuntreei ��� uis uint grant dreit</p>
+      <p>de sespee.C cel nel dut ilbot espusee.Puil</p>
+      <p>L a me est frage��t ni ad clunzble��� amair.s est</p>
+      <p>saluement lur cele. <persName>Dunc</persName> sen issi dunz</p>
+      <p>precruz.t n cest siecle ne ad parfit amur.</p>
+      <p>L arges almosue en ar sis la cure. duna as</p>
+      <p>alens a��ter et. <persName>Mais</persName> ce ne sai�� cum bien il uolt</p>
+      <p>par le cumandent del num de la une</p>
+      <p>ment a la mer. <persName>La</persName> ne��f fu prist u il dut enz</p>
+      <p>ne dunt dunz parle. <persName>Que</persName> angeles uirent</p>
+      <p>truuerent dunt aleris grant. <persName>Rel</persName> recuuerent</p>
+      <p>sai a <roleName>sire</roleName> cum il sen fist li. filz fu��d</p>
+      <p>La plaute dulorosse e�� mere</p>
+      <p>al pere quil nel i mais trouie. <persName>Sil</persName> en</p>
+      <p>lur <roleName>sire</roleName> oi est lur prouendier.Cil sen</p>
+      <p>la mer lasse que est deuenuz.Sedist l est</p>
+      <p>fu doleut ne�� seit ��� demand. <persName>Sa</persName></p>
+      <p>se pere le ma toluz. <persName>A</persName> mis bel <roleName>sire</roleName> si oi</p>
+      <p>des altres la��pnt. <persName>Li</persName> messager seupres sen re</p>
+      <p>d reit atarsis euundrent pur errant. <persName>Iluec</persName></p>
+      <p>sun serfs qui il est almosue: <persName>Ne</persName> uus</p>
+      <p>chier fre orent a regreter. filz aleris</p>
+      <p>pere e de la mere de la pulcele q��uc il. a, espus</p>
+      <p>P ar plusurs terres fait querre sun enfant.</p>
+      <p>bone mere se prist a dementer.E sun</p>
+      <p>Ce dut li pere chier filz co sai por ���. <persName>Respunc</persName></p>
+      <p>nalfait nel semblant. estre les altres</p>
+      <p>remant al poures le qatast or uns duna del</p>
+      <p>l almosue li dun. ent. <persName>Il</persName> la reit quin un</p>
+      <p>cie. dunz aleris en <persName>Ha</persName> deu m��. cie . ne cel</p>
+      <p>C e fu grant duel que il endeurenere. <persName>E��</persName> grant o��s</p>
+      <p>pur. ent. <persName>N</persName> el recunerent ne uelunt enter</p>
+      <p>I tant nireceit dunt sun cors en guarist. <persName>Se</persName> l en</p>
+      <p>O une dreit li pere desesuellurs errant.</p>
+      <p>la</p>
+      <p>uus ai enz. <persName>Or</persName> sui si gremne q�� ne uis est�� pl��.</p>
+      <p>aler quant il ce orent que il fun sen ere.</p>
+      <p>repairent en rume la cite. <persName>Nuneent</persName></p>
+      <p>tant ne la uolt deuuiltrer.Ires que al nir</p>
+      <p>stoile. <persName>A</persName> lui en mindrent.e li ric��ne e li poures</p>
+      <p>sa une. <persName>Prostest</persName> la gloire que ilessis</p>
+      <p>est en riimie.Esili neient que la cite ne</p>
+      <p>lur ad enditez t�� n la mais un eiafenieu</p>
+      <p>le parle ne mlt les des cenforte. <persName>Il</persName> e grant.</p>
+      <p>fui. <persName>Que</persName> ne perissent cil qui enz fre</p>
+      <p>enseint u��� putrant recuurer. ent une uoiz</p>
+      <p>uerza��de</p>
+      <p>si que delparchemin.t une peulie se unques el cens</p>
+      <p>Les que a��uille</p>
+      <p>���lit</p>
+      <p>se ch��bien que il sen deit aler.Cel sun</p>
+      <p>aleris. <persName>De</persName> sei meisme dedenz ad tuc escrit.</p>
+      <p>est agre��ge. del tut tut recessa del ala. les saint</p>
+      <p>dent lur que pere les enci��oe. que lur</p>
+      <p>uis</p>
+      <p>quil sen deit aler. <persName>Sa</persName> fun apresme fu mais</p>
+      <p>Cum en ala e uient sen fuit. les sei la</p>
+      <p>deit dumer. altre feis lur fait altre</p>
+      <p>semaise. <persName>Que</persName> lume deu uirent qui</p>
+      <p>re pose</p>
+      <p>serianifadalui apelez ��� une mei pere</p>
+      <p>la</p>
+      <p><roleName>duc</roleName> <persName>I</persName> a imno cens qui dune iert a</p>
+      <p>En la semaine que il sen dut aler. m�� une</p>
+      <p>guindenz. <persName>Qui</persName> dunt oi remaignent en grant</p>
+      <p>s i lirequerent cansel de cele chose. <persName>Teltour</persName></p>
+      <p>li par ta merq.Cil li aporte tendit si que</p>
+      <p>ii</p>
+      <p>uoiz treisteissen la une <persName>Que</persName> les fedels tut</p>
+      <p>d deus sun feruise a uolt gueerdune.Or</p>
+      <p>turnent alcunsurer. mais la lur</p>
+      <p>la cite. <persName>S</persName> est sun seguur par bone uoleute.</p>
+      <p>fust preeie.Ele fait pere cite</p>
+      <p>y talge querre cite fui esguaree. <persName>Ia</persName> mais iert</p>
+      <p>derameit.Ce le grant huntrit a grant</p>
+      <p>mlt�� uient sedement chambre dist ele</p>
+      <p>rai pur amur aleris. <persName>Ia</persName> nauras mal di��c</p>
+      <p>te driseo��tgiz de sai le lui ne mena la cuintree.</p>
+      <p>a rel tristur acurna sun talent.Puis icel nir</p>
+      <p>min chier filz. <persName>Ne</persName> puet altre estre</p>
+      <p>neient. <persName>Ni</persName> reuiest parle neurus aurirement.</p>
+      <p>d me dist ele ie ai fait li grant pere. ne</p>
+      <p>li mis pere ne ta pie��cei�� <persName>Retespuse</persName> qui dolea</p>
+      <p>or rai en guise de tute bele. mena tun</p>
+      <p>duel de nr��e ai. il pur tun <roleName>sire</roleName> e ie pur</p>
+      <p>de guarniment.Si la destruist que ni reit</p>
+      <p><roleName>sire</roleName> demeuee.Sila destruist qui fu��</p>
+      <p>mere se mei te uis tui. <persName>Si��te</persName> guarde</p>
+      <p>del est turnee. duel sa fist la si me</p>
+      <p>iamais nestras parle. <persName>Iamais</persName> siecle iert</p>
+      <p>re a terreies i fist lespuse. <persName>Danz</persName> aleris a cerrosei</p>
+      <p>filz d escor seror racelle .ie. ¶respunc</p>
+      <p>te esfreciies .Uient en la chambre pere</p>
+      <p>���tens�� bele</p>
+      <p>pur que pere porte .Cu ies pur len</p>
+      <p>Dex.anz ne��fu neient a dirre.Pena sun</p>
+      <p>te prusse guarir:Plaimin ensemble le</p>
+      <p>ne orent mullier. <persName>Danz</persName> aleris en arfis</p>
+      <p>pur deu en ta maisini. sue tun degre me</p>
+      <p>t uait erraucpa une. uait par les duel</p>
+      <p>b e te plus ia ne uolisse estre. sue cors</p>
+      <p>ie lur ai que ie. <persName>Or</persName> nel larrai que ne me</p>
+      <p>saint hume. <persName>Quant</persName> ueit co nei uousast</p>
+      <p>ta me serunt ho��bliez. <persName>Ne</persName> sai dist il</p>
+      <p>rume les porta li n��re. <persName>A</persName> un despors la pl���</p>
+      <p>cenex.t que lur del siecle ne enfant</p>
+      <p>que�� prist .dixie:��e cele pulcele que</p>
+      <p>���ne grant enz q�� il mena il cunuit</p>
+      <p>d reit en torssez lacuurt��t ut aruier.Mais ne</p>
+      <p>iert les de <roleName>sire.</roleName> <persName>Ruie��c</persName> uint la ne a cel</p>
+      <p>el sun pere i encuncra. <persName>E</persName> ensemble or lui</p>
+      <p>dunt par nei pere hot��eg. <persName>Si</persName> ies encrei</p>
+      <p>puet estre aillurs les estre aler. <persName>I</persName> ut dreit a</p>
+      <p>mere en lur baillie. mere cumustriant</p>
+      <p>si grant tristur. <persName>Aartut</persName> sui le de mal</p>
+      <p>mult ia ma ueit de la nei</p>
+      <p>par sun dreit sun li marina. <persName>Aufemen</persName></p>
+      <p>mis pere me desirre. <persName>Si</persName> fait ma mere messai</p>
+      <p>mere deus cest il la tuc le mu��s g��uuereex</p>
+      <p>issent ne orent et une et. <persName>Il</persName> me deu</p>
+      <p>en est la su��me . 9e��sesparenz se uolt u���n��nt</p>
+      <p>fai un grabatum. <persName>E</persName> pur tun filz dunt as</p>
+      <p>por</p>
+      <p>bel sue riches hum. kar herberges</p>
+      <p>du�� co fust un augeho��e��l ne uns dirran</p>
+      <p>kar de</p>
+      <p>ie porte estre en lardour deu si</p>
+      <p>de penutences ��� de durcez si co��me</p>
+      <p>lur uueilloient pas soffrir</p>
+      <p>lansuigui tut bien destience</p>
+      <p>ala a gregoire nazanzeue que e</p>
+      <p>li. il me sembloit que ie fust a</p>
+      <p>ie me trauaillasse en tel mais</p>
+      <p>arome.Li peres.S. ieroisme</p>
+      <p>grant diligence ��� si ensuigui la</p>
+    </body>
+  </text>
+</TEI>

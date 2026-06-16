@@ -9,7 +9,7 @@ RACINE = Path(__file__).resolve().parents[1]
 
 
 def _charger():
-    doc = json.loads((RACINE / "dataset_nlp" / "dataset_nlp.json").read_text(encoding="utf-8"))
+    doc = json.loads((RACINE / "dataset_nlp" / "dataset_exemple.json").read_text(encoding="utf-8"))
     gaz_brut = json.loads((RACINE / "dataset_nlp" / "gazetteer.json").read_text(encoding="utf-8"))
     return doc, {t: set(v) for t, v in gaz_brut.items()}
 

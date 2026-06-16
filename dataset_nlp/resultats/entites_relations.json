@@ -1,0 +1,848 @@
+{
+  "entites": [
+    {
+      "texte": "Que",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Ia",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Quin",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "I",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Quant",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "duc",
+      "type": "TITLE",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Ornic",
+      "type": "PER",
+      "debut": 7,
+      "fin": 8
+    },
+    {
+      "texte": "Ia",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Quanque",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Od��s",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "duc���",
+      "type": "TITLE",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Pur",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Se",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "La",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Quant",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Kar",
+      "type": "PER",
+      "debut": 7,
+      "fin": 8
+    },
+    {
+      "texte": "II",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Certes",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Que",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "De",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Al",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Pur",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "I",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Et",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Et",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Respunc",
+      "type": "PER",
+      "debut": 8,
+      "fin": 9
+    },
+    {
+      "texte": "Si",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Que",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Dun:",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Mais",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Par",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Fre",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Se",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Lit",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "L",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "La",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Fait",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Si",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Il",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Li",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Pur",
+      "type": "PER",
+      "debut": 7,
+      "fin": 8
+    },
+    {
+      "texte": "A",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Ia",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Si",
+      "type": "PER",
+      "debut": 7,
+      "fin": 8
+    },
+    {
+      "texte": "Des",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Riches",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Enfant",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Tant",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Tant",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Que",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Si",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Si",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "sire",
+      "type": "TITLE",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Bel",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "P",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Ealte��zdb",
+      "type": "PER",
+      "debut": 8,
+      "fin": 9
+    },
+    {
+      "texte": "Sur",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Fallis",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Mullier",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Il",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "A",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Ne",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Lisers",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Trestut",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "La",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Les",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Par",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Fors",
+      "type": "PER",
+      "debut": 7,
+      "fin": 8
+    },
+    {
+      "texte": "Ne",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "N",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Souuent",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Ma",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Quueutes",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "A",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "sire",
+      "type": "TITLE",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Tui",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Dunc",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "sire",
+      "type": "TITLE",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Li",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Dunc",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Mais",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "La",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Que",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Rel",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "sire",
+      "type": "TITLE",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Sil",
+      "type": "PER",
+      "debut": 7,
+      "fin": 8
+    },
+    {
+      "texte": "sire",
+      "type": "TITLE",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Sa",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "A",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "sire",
+      "type": "TITLE",
+      "debut": 8,
+      "fin": 9
+    },
+    {
+      "texte": "Li",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Iluec",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Ne",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Respunc",
+      "type": "PER",
+      "debut": 10,
+      "fin": 11
+    },
+    {
+      "texte": "Il",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Ha",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "E��",
+      "type": "PER",
+      "debut": 8,
+      "fin": 9
+    },
+    {
+      "texte": "N",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Se",
+      "type": "PER",
+      "debut": 8,
+      "fin": 9
+    },
+    {
+      "texte": "Or",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Nuneent",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "A",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Prostest",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Il",
+      "type": "PER",
+      "debut": 7,
+      "fin": 8
+    },
+    {
+      "texte": "Que",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "De",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Sa",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Que",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "duc",
+      "type": "TITLE",
+      "debut": 0,
+      "fin": 1
+    },
+    {
+      "texte": "I",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Qui",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Teltour",
+      "type": "PER",
+      "debut": 7,
+      "fin": 8
+    },
+    {
+      "texte": "Que",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "S",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Ia",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Ia",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Ne",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Ni",
+      "type": "PER",
+      "debut": 1,
+      "fin": 2
+    },
+    {
+      "texte": "Retespuse",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "sire",
+      "type": "TITLE",
+      "debut": 7,
+      "fin": 8
+    },
+    {
+      "texte": "sire",
+      "type": "TITLE",
+      "debut": 0,
+      "fin": 1
+    },
+    {
+      "texte": "Si��te",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Iamais",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Danz",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Danz",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Or",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Quant",
+      "type": "PER",
+      "debut": 2,
+      "fin": 3
+    },
+    {
+      "texte": "Ne",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "A",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "sire.",
+      "type": "TITLE",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Ruie��c",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "E",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "Si",
+      "type": "PER",
+      "debut": 5,
+      "fin": 6
+    },
+    {
+      "texte": "I",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Aartut",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    },
+    {
+      "texte": "Aufemen",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "Si",
+      "type": "PER",
+      "debut": 4,
+      "fin": 5
+    },
+    {
+      "texte": "Il",
+      "type": "PER",
+      "debut": 6,
+      "fin": 7
+    },
+    {
+      "texte": "E",
+      "type": "PER",
+      "debut": 3,
+      "fin": 4
+    }
+  ],
+  "relations": [
+    {
+      "sujet": "Si",
+      "sujet_type": "PER",
+      "relation": "EST",
+      "objet": "sire",
+      "objet_type": "TITLE",
+      "verbe": "fu"
+    }
+  ]
+}
