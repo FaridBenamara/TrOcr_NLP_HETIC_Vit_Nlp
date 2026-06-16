@@ -1,0 +1,109 @@
+# TrOcr_NLP_HETIC — Transcription & analyse de manuscrits médiévaux français
+
+Pipeline **de bout en bout** pour le français médiéval (XIIIᵉ s., gothique *textualis*),
+du **pixel au sens** : image de manuscrit → transcription localisée et calibrée (HTR)
+→ analyse linguistique (normalisation, entités, relations, graphe, TEI).
+
+Projet **MD5** — Master Data/IA, HETIC — Modules *Vision par ordinateur* + *NLP*.
+Corpus : **CATMuS Medieval** (sous-ensemble français).
+
+```
+ Volet 1 — CV / HTR                                Volet 2 — NLP
+ ┌───────────┐  ┌──────────────┐  ┌──────────┐     ┌───────────────┐  ┌──────────────┐
+ │ page      │→ │ prétraitement│→ │ TrOCR+   │  →  │ normalisation │→ │ NER / POS    │
+ │ (TIFF/JPG)│  │ deskew·CLAHE·│  │ LoRA     │  ┌─▶│ + correction  │  │ relations    │
+ │           │  │ Sauvola      │  │ (ViT+dec)│  │  │ guidée conf.  │  │ graphe · TEI │
+ └───────────┘  └──────────────┘  └────┬─────┘  │  └───────────────┘  └──────────────┘
+                                  data contract JSON (texte + confiance/candidats par caractère)
+```
+
+## Résultats
+
+**Volet 1 (HTR)** — test scellé CATMuS FR, n=500 :
+
+| Indicateur | Valeur | Seuil brief | Statut |
+|---|---|---|---|
+| CER | **13,46 %** · IC95 % [12,70 ; 14,28] | < 15 % | ✅ |
+| WER | 43,80 % | < 25 % | ⚠️ axe d'amélioration |
+| Lignes `needs_review` (seuil 0,70) | 18,7 % | < 20 % | ✅ |
+| Baseline sans fine-tuning | 76,7 % | — | ÷5,7 |
+
+**Volet 2 (NLP)** — chaîne opérationnelle sur le data contract : normalisation par règles
+(NFC, u/v, i/j, s long, abréviations), **correction guidée par la confiance** exploitant les
+`candidats_char` du HTR, NER BIO (PER/LOC/DATE/ORG/TITLE), relations par règles, graphe
+NetworkX et export **TEI-XML**. Évaluation **relative** (CER entre versions, sans vérité terrain).
+
+## Installation
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # (Windows : .venv\Scripts\activate)
+pip install -e ".[dev,nlp]"     # cœur CPU + tests + NLP (POS, seqeval)
+pip install -e ".[train]"       # + TrOCR/LoRA (transformers 4.46.3, datasets 3.1.0, peft…)
+pip install -e ".[kraken]"      # + segmentation Kraken BLLA (optionnel)
+```
+
+## Utilisation
+
+### Volet 2 — NLP (tourne sans GPU, dès l'installation)
+
+```bash
+trocr-nlp --input dataset_nlp/dataset_nlp.json \
+          --gazetteer dataset_nlp/gazetteer.json \
+          --output outputs/nlp --seuil 0.70
+```
+Produit : transcriptions corrigées, entités/relations, `corpus.tei.xml`, `graphe.graphml`,
+et la **courbe CER relative** (brut → normalisé → corrigé).
+
+### Volet 1 — HTR (GPU : Colab A100 ou local)
+
+```bash
+trocr prepare  --config configs/config.yaml                 # CATMuS FR, EDA, SHA-256
+trocr train    --config configs/config.yaml                 # fine-tuning TrOCR + LoRA
+trocr evaluate --config configs/config.yaml --adapter trocr-fr-lora   # CER/WER + IC bootstrap
+trocr contract --config configs/config.yaml --adapter trocr-fr-lora   # génère dataset_nlp.json
+```
+
+### Tests
+
+```bash
+pytest -q
+```
+
+## Structure
+
+```
+src/trocr_nlp/
+  htr/     preprocessing · segmentation · metrics · data · data_contract · model · page_xml
+  nlp/     normalize · lexicon · correction · ner · pos · relations · graph · tei · evaluate_relative · pipeline
+  cli/     run_htr (trocr) · run_nlp (trocr-nlp)
+configs/config.yaml     configuration unique (repro)
+schemas/                data_contract.schema.json (jsonschema)
+tests/                  suite pytest (HTR + NLP + intégration)
+dataset_nlp/            data contract + gazetteer d'exemple
+paper/                  article scientifique (LaTeX)
+experiments/journal.jsonl
+```
+
+## Reproductibilité
+
+`seed = 42` partout (`trocr_nlp.htr.seeds.fixer_seeds`), dépendances figées
+(`pyproject.toml` / `requirements.txt`), **SHA-256 du train** scellé :
+`11a7b277d73e53c540aba23fdd2f7533ea7068f790e16e4699a5d69fcc87c26c`.
+
+## Organisation de l'équipe
+
+| Rôle | Membre |
+|---|---|
+| Responsable technique | Farid Benamara |
+| Responsable CV (prétraitement, segmentation) | Ouassim Megrad |
+| Responsable expérimentation (modèle, métriques) | Abdennour Touat |
+| Responsable données / documentation | Khaled Sellani |
+
+## Honnêteté scientifique (limites)
+
+- Éval HTR sur un **échantillon de 500 lignes** du test (pas le test complet).
+- **WER élevé** (43,8 %), cohérent avec le médiéval (une lettre fausse invalide le mot).
+- **Segmentation page entière** = maillon faible (projection) → Kraken BLLA prévu.
+- NER par **gazetteer/règles** par défaut (F1 modeste, assumé) ; fine-tuning CamemBERT médiéval à venir.
+
+Voir `MODEL_CARD.md`, `CONVENTIONS_TRANSCRIPTION.md`, `CONVENTIONS_NLP.md`, `DATA_SOURCES.md`.
