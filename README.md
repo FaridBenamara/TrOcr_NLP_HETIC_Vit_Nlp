@@ -28,10 +28,24 @@ Corpus : **CATMuS Medieval** (sous-ensemble français).
 | Lignes `needs_review` (seuil 0,70) | 18,7 % | < 20 % | ✅ |
 | Baseline sans fine-tuning | 76,7 % | — | ÷5,7 |
 
-**Volet 2 (NLP)** — chaîne opérationnelle sur le data contract : normalisation par règles
-(NFC, u/v, i/j, s long, abréviations), **correction guidée par la confiance** exploitant les
-`candidats_char` du HTR, NER BIO (PER/LOC/DATE/ORG/TITLE), relations par règles, graphe
-NetworkX et export **TEI-XML**. Évaluation **relative** (CER entre versions, sans vérité terrain).
+**Volet 2 (NLP)** — exécuté sur les **300 lignes réelles** du data contract :
+
+| Étape | Chiffre réel |
+|---|---|
+| Lignes corrigées (normalisation + correction guidée par confiance) | 244 / 300 |
+| CER relatif au brut (apport cumulé) | +NFC/règles 0,02 % → +correction **6,80 %** |
+| Entités reconnues (NER par règles, sans modèle fine-tuné) | 139 (PER 127, TITLE 12) |
+| Artefacts | `corpus.tei.xml`, `graphe.graphml`, transcriptions corrigées, synthèse |
+
+![CER relatif](paper/figures/cer_relatif.png)
+
+Chaîne : normalisation par règles (NFC, u/v, i/j, s long, abréviations), **correction guidée
+par la confiance** exploitant les `candidats_char` du HTR, NER BIO (PER/LOC/DATE/ORG/TITLE),
+relations par règles, graphe NetworkX, export **TEI-XML**, évaluation **relative** (sans vérité terrain).
+
+> Limite assumée : la correction est **agressive** (244/300) car le lexique est auto-construit
+> sur la sortie HTR bruitée ; un lexique curé ou un re-scoring MLM améliorerait la précision.
+> La NER par règles est bruitée (F1 modeste attendu) — le fine-tuning CamemBERT médiéval est la suite.
 
 ## Installation
 

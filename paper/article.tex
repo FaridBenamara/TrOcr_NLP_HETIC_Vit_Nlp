@@ -94,9 +94,21 @@ Baseline (sans fine-tuning) & 76,7\,\% & --- & référence\\
 
 La confiance par ligne est fortement corrélée à l'erreur ($r=-0{,}775$) : relire les
 18,7\,\% de lignes signalées capture l'essentiel des erreurs (CER 35,5\,\% sur les
-lignes signalées contre 13,4\,\% sinon). Le volet NLP est évalué par CER relatif entre
-versions (brut $\rightarrow$ normalisé $\rightarrow$ corrigé), objectivant l'apport de
-chaque étape.
+lignes signalées contre 13,4\,\% sinon).
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.49\linewidth]{figures/confiance_hist.png}
+\includegraphics[width=0.49\linewidth]{figures/cer_relatif.png}
+\caption{Gauche : distribution de la confiance par ligne (calibrée). Droite : CER relatif
+au texte brut, mesurant l'apport de chaque étape NLP en l'absence de vérité terrain.}
+\end{figure}
+
+\paragraph{Volet NLP (300 lignes réelles).} La normalisation par règles modifie très peu le
+texte (CER relatif 0,02\,\%), tandis que la correction guidée par la confiance touche 244/300
+lignes (CER relatif 6,80\,\%). La NER par règles produit 139 entités (majoritairement PER) ;
+le F1 modeste est attendu sans modèle fine-tuné et constitue un résultat qualitatif discuté
+plus bas. Le CER relatif entre versions (brut $\rightarrow$ normalisé $\rightarrow$ corrigé)
+objective l'apport de chaque étape sans référence humaine.
 
 \section{Discussion}
 Le maillon faible n'est pas le HTR mais la segmentation page-entière (la projection se
