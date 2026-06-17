@@ -37,6 +37,8 @@ train = [
 ]
 # NLP avancé : POS stanza, évaluation NER seqeval, MLM (transformers déjà dans train).
 nlp = ["stanza>=1.8", "seqeval>=1.2.2"]
+# Dashboard de démonstration.
+viz = ["streamlit>=1.36"]
 # Segmentation de lignes de qualité (baselines + polygones).
 kraken = ["kraken>=5.2"]
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]

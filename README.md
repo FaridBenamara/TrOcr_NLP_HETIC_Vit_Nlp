@@ -63,6 +63,16 @@ trocr evaluate --config configs/config.yaml --adapter trocr-fr-lora   # CER/WER 
 trocr contract --config configs/config.yaml --adapter trocr-fr-lora   # génère dataset_nlp.json
 ```
 
+### Dashboard interactif (démonstration)
+
+```bash
+pip install -e ".[viz]"
+streamlit run src/trocr_nlp/viz/dashboard.py
+```
+Charge le data contract, montre la distribution de confiance, les transcriptions
+surlignées, la normalisation → correction, les entités/relations, le graphe et un
+extrait TEI — en direct sur les vraies données.
+
 ### Tests
 
 ```bash

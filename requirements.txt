@@ -24,3 +24,6 @@ accelerate==1.1.1
 # NLP avancé
 stanza>=1.8
 seqeval>=1.2.2
+
+# Dashboard de démonstration
+streamlit>=1.36
