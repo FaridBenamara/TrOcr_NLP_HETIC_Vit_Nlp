@@ -50,6 +50,22 @@ def stats_confiance(doc: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def lignes_a_relire(doc: dict[str, Any], seuil: float = 0.70) -> list[dict[str, Any]]:
+    """Retourne les lignes à relire : confiance strictement inférieure au seuil.
+
+    Règle : à partir du seuil (0,70 par défaut), une ligne est considérée fiable ;
+    en dessous, elle est signalée pour relecture humaine.
+
+    Args:
+        doc: Data contract.
+        seuil: Seuil de confiance de relecture (défaut 0,70).
+
+    Returns:
+        Liste des lignes dont ``confiance < seuil``.
+    """
+    return [l for l in doc["lignes"] if l["confiance"] < seuil]
+
+
 def traiter(
     doc: dict[str, Any],
     seuil: float = 0.70,
@@ -106,7 +122,11 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
     with st.sidebar:
         st.header("Paramètres")
         chemin = st.text_input("Data contract (JSON)", value=str(DATASET_DEFAUT))
-        seuil = st.slider("Seuil de confiance (correction)", 0.0, 1.0, 0.70, 0.05)
+        seuil_review = st.slider(
+            "Seuil de relecture (needs_review)", 0.0, 1.0, 0.70, 0.05,
+            help="À partir de ce seuil la ligne est fiable ; en dessous elle est signalée à relire.",
+        )
+        seuil = st.slider("Seuil de confiance (correction caractère)", 0.0, 1.0, 0.70, 0.05)
         util_gaz = st.checkbox("Utiliser le gazetteer", value=GAZETTEER_DEFAUT.exists())
         st.markdown("---")
         st.metric("CER du modèle (test scellé)", "13,46 %", "seuil < 15 %")
@@ -124,11 +144,13 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
 
     stats = stats_confiance(doc)
     res = traiter(doc, seuil=seuil, gazetteer=gazetteer)
+    a_relire = lignes_a_relire(doc, seuil_review)
+    taux = len(a_relire) / stats["n"] if stats["n"] else 0.0
 
     o1, o2, o3, o4 = st.columns(4)
     o1.metric("Lignes", stats["n"])
     o2.metric("Confiance moyenne", f"{stats['confiance_moyenne']*100:.1f} %")
-    o3.metric("À relire (needs_review)", f"{stats['taux_review']*100:.1f} %")
+    o3.metric(f"À relire (< {seuil_review:.2f})", f"{len(a_relire)} · {taux*100:.1f} %")
     o4.metric("Entités / relations", f"{len(res['entites'])} / {len(res['relations'])}")
 
     t1, t2, t3, t4 = st.tabs(
@@ -145,12 +167,13 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
 
     with t2:
         st.subheader("Transcriptions du modèle")
+        st.caption(f"Une ligne est signalée « à relire » si sa confiance est < {seuil_review:.2f}.")
         seulement_review = st.checkbox("Afficher seulement les lignes à relire", value=False)
         table = [
             {"id": l["id"], "confiance": round(l["confiance"], 2),
-             "needs_review": l["needs_review"], "texte": l["texte"]}
+             "à_relire": l["confiance"] < seuil_review, "texte": l["texte"]}
             for l in doc["lignes"]
-            if (not seulement_review) or l["needs_review"]
+            if (not seulement_review) or (l["confiance"] < seuil_review)
         ]
         st.dataframe(table, use_container_width=True, height=420)
 

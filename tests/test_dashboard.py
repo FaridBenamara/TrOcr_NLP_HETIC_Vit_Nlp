@@ -19,6 +19,14 @@ def test_stats_confiance():
     assert sum(stats["histogramme"].values()) == 6
 
 
+def test_lignes_a_relire_seuil():
+    doc = _doc()
+    assert D.lignes_a_relire(doc, 0.0) == []          # rien sous 0.0
+    assert len(D.lignes_a_relire(doc, 1.0)) == 6      # toutes sous 1.0
+    # monotone : un seuil plus haut signale au moins autant de lignes
+    assert len(D.lignes_a_relire(doc, 0.7)) <= len(D.lignes_a_relire(doc, 0.95))
+
+
 def test_traiter_renvoie_tout():
     res = D.traiter(_doc(), seuil=0.70)
     for cle in ("brut", "normalise", "corrige", "corrections", "entites",
