@@ -25,6 +25,7 @@ def executer(
     seuil_confiance: float = 0.70,
     valider_schema: bool = True,
     sortie_dir: str | Path | None = None,
+    scorer=None,
 ) -> dict[str, Any]:
     """Exécute le pipeline NLP complet sur un document du data contract.
 
@@ -56,7 +57,7 @@ def executer(
     corrections: list[dict[str, Any]] = []
     for ligne, txt_norm in zip(lignes, normalise):
         res = correction.corriger_ligne(
-            {**ligne, "texte": txt_norm}, lex, seuil_confiance=seuil_confiance,
+            {**ligne, "texte": txt_norm}, lex, scorer=scorer, seuil_confiance=seuil_confiance,
         )
         corrige.append(res["texte"])
         if res["corrections_char"] or res["corrections_mot"]:

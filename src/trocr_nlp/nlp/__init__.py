@@ -8,6 +8,7 @@ et enchaîne :
     lexicon            : lexique du corpus + génération de candidats (distance d'édition).
     correction         : correction guidée par la confiance (candidats caractère TrOCR)
                          et par le lexique, avec re-scoring MLM CamemBERT optionnel.
+    llm_correction     : correction générative optionnelle (Claude recommandé / Gemini / OpenAI).
     ner                : reconnaissance d'entités (schéma BIO PER/LOC/DATE/ORG/TITLE),
                          alignement -100, CamemBERT médiéval ou repli par gazetteer.
     pos                : POS + lemmes (stanza modèle `frm`).
@@ -22,6 +23,7 @@ __all__ = [
     "normalize",
     "lexicon",
     "correction",
+    "llm_correction",
     "ner",
     "pos",
     "relations",
