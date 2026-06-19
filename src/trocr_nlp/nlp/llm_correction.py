@@ -59,19 +59,24 @@ def corriger_llm(lignes: Sequence[str], appeler: Appel) -> list[dict[str, Any]]:
     """
     sortie = []
     for texte in lignes:
-        apres = corriger_ligne_llm(texte, appeler)
-        sortie.append({"avant": texte, "apres": apres, "modifie": apres != texte})
+        try:
+            apres = corriger_ligne_llm(texte, appeler)
+            sortie.append({"avant": texte, "apres": apres, "modifie": apres != texte})
+        except Exception as exc:  # quota, réseau, refus… : on garde l'original
+            sortie.append({"avant": texte, "apres": texte, "modifie": False,
+                           "erreur": type(exc).__name__})
     return sortie
 
 
 # ── Fournisseurs (imports paresseux) ─────────────────────────────────────────
 
-def appel_gemini(api_key: str | None = None, model: str = "gemini-1.5-flash") -> Appel:
+def appel_gemini(api_key: str | None = None, model: str = "gemini-2.0-flash") -> Appel:
     """Construit un appel Gemini (Google Generative AI). Clé : ``GEMINI_API_KEY``.
 
     Args:
         api_key: Clé API ; sinon lue dans ``GEMINI_API_KEY`` ou ``GOOGLE_API_KEY``.
-        model: Modèle Gemini (``gemini-1.5-flash`` est disponible en free tier).
+        model: Modèle Gemini (``gemini-2.0-flash`` / ``gemini-2.5-flash`` en free tier ;
+            ``gemini-1.5-*`` a été retiré).
 
     Raises:
         ImportError: Si ``google-generativeai`` n'est pas installé.
