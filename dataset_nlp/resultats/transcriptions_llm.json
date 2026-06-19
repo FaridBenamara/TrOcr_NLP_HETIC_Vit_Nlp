@@ -1,0 +1,66 @@
+{
+  "fournisseur": "gemini",
+  "n_modifiees": 12,
+  "corrections": [
+    {
+      "avant": "Q uant ueit li pere que mais naurad enfant.",
+      "apres": "Quant ueit li pere que mais naurad enfant.",
+      "modifie": true
+    },
+    {
+      "avant": "mere de sui seguur celeste. Que plus ad li",
+      "apres": "mere de sun seigneur celeste. Que plus ad li",
+      "modifie": true
+    },
+    {
+      "avant": "isnelement. Ia lespusa. ¶ alens gentement.",
+      "apres": "isnelement. Ia lespusa. ¶ alans gentement.",
+      "modifie": true
+    },
+    {
+      "avant": "guarins Quin fait d��tent clempere setuist",
+      "apres": "guarins Quin fait detent lempere setuist",
+      "modifie": true
+    },
+    {
+      "avant": "noble grant. I ud la pulcele de mult al",
+      "apres": "noble grant. Il ot la pulcele de mult al",
+      "modifie": true
+    },
+    {
+      "avant": "culchier. aun respunc al quant deu del cel.",
+      "apres": "culchier. a un respuns al grant deu del cel.",
+      "modifie": true
+    },
+    {
+      "avant": "m mais de cel fait ne uolfist il neient. ne tut en tut",
+      "apres": "Ne mais de cel fait ne uolsist il neient. ne tut en tut",
+      "modifie": true
+    },
+    {
+      "avant": "a deu a sun tant. Quant le nir pas e fu",
+      "apres": "a deu a sun tant quant le vir pas e fu",
+      "modifie": true
+    },
+    {
+      "avant": "dumer a sun quant. duc li aplaide fille aun",
+      "apres": "doner a sun quant. duc li aplaide fille ã",
+      "modifie": true
+    },
+    {
+      "avant": "sa chambre d sa gentil mullier.",
+      "apres": "sa chambre de sa gentil mullier.",
+      "modifie": true
+    },
+    {
+      "avant": "Quant uit le lit esguarda la pulcele. Ornic li re",
+      "apres": "Quant vit le lit esguarda la pulcele. Or mes li re",
+      "modifie": true
+    },
+    {
+      "avant": "pere que et en auant. Ia uolt femme",
+      "apres": "pere que et en auant. La uolt femme",
+      "modifie": true
+    }
+  ]
+}
