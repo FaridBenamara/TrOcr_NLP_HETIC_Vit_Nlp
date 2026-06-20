@@ -43,6 +43,10 @@ Chaîne : normalisation par règles (NFC, u/v, i/j, s long, abréviations), **co
 par la confiance** exploitant les `candidats_char` du HTR, NER BIO (PER/LOC/DATE/ORG/TITLE),
 relations par règles, graphe NetworkX, export **TEI-XML**, évaluation **relative** (sans vérité terrain).
 
+Deux passes de correction avancée sont opérationnelles (« règles d'abord, IA ensuite ») :
+**CamemBERT MLM** (`trocr-nlp --mlm`, re-scoring contextuel des candidats) et **LLM génératif**
+(`trocr-nlp --llm gemini` / `anthropic`) pour les erreurs résiduelles.
+
 > Limite assumée : la correction est **agressive** (244/300) car le lexique est auto-construit
 > sur la sortie HTR bruitée ; un lexique curé ou un re-scoring MLM améliorerait la précision.
 > La NER par règles est bruitée (F1 modeste attendu) — le fine-tuning CamemBERT médiéval est la suite.

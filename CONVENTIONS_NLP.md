@@ -44,6 +44,16 @@ Fusionne des distinctions graphiques non significatives. Ordre canonique
 Lexique auto-construit sur les formes fréquentes du corpus (`freq_min ≥ 2`), approche
 non supervisée adaptée à l'absence de vérité terrain.
 
+**État** : les deux niveaux tournent sur le corpus. La correction contextuelle
+**CamemBERT** (`almanach/camembert-base`, `trocr-nlp --mlm`) charge en ~50 s sur CPU
+puis re-score les candidats (ex. `cunant → quant`, `neent → neient`). Une passe
+générative **LLM** (`--llm gemini` / `anthropic`) est disponible pour les cas résiduels
+(ex. `mere de sui → mere de sun seigneur`).
+
+> Limite assumée : CamemBERT est entraîné sur du français **moderne** ; sur le médiéval
+> certains choix restent imparfaits. Un CamemBERT médiéval (ex. `magistermilitum/…`) ou
+> un lexique curé améliorerait la précision.
+
 ## 3. Schéma d'annotation NER : BIO
 
 Classes : **PER, LOC, DATE, ORG, TITLE**. `TITLE` capture les titres de dignité
