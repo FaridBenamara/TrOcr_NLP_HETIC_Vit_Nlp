@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d2" for="edge" attr.name="verbe" attr.type="string"/>
+<key id="d1" for="edge" attr.name="relation" attr.type="string"/>
+<key id="d0" for="node" attr.name="type" attr.type="string"/>
+<graph edgedefault="directed"><node id="Que">
+  <data key="d0">PER</data>
+</node>
+<node id="Ia">
+  <data key="d0">PER</data>
+</node>
+<node id="Quin">
+  <data key="d0">PER</data>
+</node>
+<node id="I">
+  <data key="d0">PER</data>
+</node>
+<node id="duc">
+  <data key="d0">TITLE</data>
+</node>
+<node id="Quant">
+  <data key="d0">PER</data>
+</node>
+<node id="Ornic">
+  <data key="d0">PER</data>
+</node>
+<node id="Quanque">
+  <data key="d0">PER</data>
+</node>
+<node id="Od��s">
+  <data key="d0">PER</data>
+</node>
+<node id="duc���">
+  <data key="d0">TITLE</data>
+</node>
+<node id="Pur">
+  <data key="d0">PER</data>
+</node>
+<node id="Se">
+  <data key="d0">PER</data>
+</node>
+<node id="La">
+  <data key="d0">PER</data>
+</node>
+<node id="Kar">
+  <data key="d0">PER</data>
+</node>
+<node id="II">
+  <data key="d0">PER</data>
+</node>
+<node id="Certes">
+  <data key="d0">PER</data>
+</node>
+<node id="De">
+  <data key="d0">PER</data>
+</node>
+<node id="Al">
+  <data key="d0">PER</data>
+</node>
+<node id="Et">
+  <data key="d0">PER</data>
+</node>
+<node id="Respunc">
+  <data key="d0">PER</data>
+</node>
+<node id="Si">
+  <data key="d0">PER</data>
+</node>
+<node id="Dun:">
+  <data key="d0">PER</data>
+</node>
+<node id="Mais">
+  <data key="d0">PER</data>
+</node>
+<node id="Par">
+  <data key="d0">PER</data>
+</node>
+<node id="Fre">
+  <data key="d0">PER</data>
+</node>
+<node id="Lit">
+  <data key="d0">PER</data>
+</node>
+<node id="L">
+  <data key="d0">PER</data>
+</node>
+<node id="Fait">
+  <data key="d0">PER</data>
+</node>
+<node id="Il">
+  <data key="d0">PER</data>
+</node>
+<node id="Li">
+  <data key="d0">PER</data>
+</node>
+<node id="A">
+  <data key="d0">PER</data>
+</node>
+<node id="Des">
+  <data key="d0">PER</data>
+</node>
+<node id="Riches">
+  <data key="d0">PER</data>
+</node>
+<node id="Enfant">
+  <data key="d0">PER</data>
+</node>
+<node id="Tant">
+  <data key="d0">PER</data>
+</node>
+<node id="sire">
+  <data key="d0">TITLE</data>
+</node>
+<node id="Bel">
+  <data key="d0">PER</data>
+</node>
+<node id="P">
+  <data key="d0">PER</data>
+</node>
+<node id="Ealte��zdb">
+  <data key="d0">PER</data>
+</node>
+<node id="Sur">
+  <data key="d0">PER</data>
+</node>
+<node id="Fallis">
+  <data key="d0">PER</data>
+</node>
+<node id="Mullier">
+  <data key="d0">PER</data>
+</node>
+<node id="Ne">
+  <data key="d0">PER</data>
+</node>
+<node id="Lisers">
+  <data key="d0">PER</data>
+</node>
+<node id="Trestut">
+  <data key="d0">PER</data>
+</node>
+<node id="Les">
+  <data key="d0">PER</data>
+</node>
+<node id="Fors">
+  <data key="d0">PER</data>
+</node>
+<node id="N">
+  <data key="d0">PER</data>
+</node>
+<node id="Souuent">
+  <data key="d0">PER</data>
+</node>
+<node id="Ma">
+  <data key="d0">PER</data>
+</node>
+<node id="Quueutes">
+  <data key="d0">PER</data>
+</node>
+<node id="Tui">
+  <data key="d0">PER</data>
+</node>
+<node id="Dunc">
+  <data key="d0">PER</data>
+</node>
+<node id="Rel">
+  <data key="d0">PER</data>
+</node>
+<node id="Sil">
+  <data key="d0">PER</data>
+</node>
+<node id="Sa">
+  <data key="d0">PER</data>
+</node>
+<node id="Iluec">
+  <data key="d0">PER</data>
+</node>
+<node id="Ha">
+  <data key="d0">PER</data>
+</node>
+<node id="E��">
+  <data key="d0">PER</data>
+</node>
+<node id="Or">
+  <data key="d0">PER</data>
+</node>
+<node id="Nuneent">
+  <data key="d0">PER</data>
+</node>
+<node id="Prostest">
+  <data key="d0">PER</data>
+</node>
+<node id="Qui">
+  <data key="d0">PER</data>
+</node>
+<node id="Teltour">
+  <data key="d0">PER</data>
+</node>
+<node id="S">
+  <data key="d0">PER</data>
+</node>
+<node id="Ni">
+  <data key="d0">PER</data>
+</node>
+<node id="Retespuse">
+  <data key="d0">PER</data>
+</node>
+<node id="Si��te">
+  <data key="d0">PER</data>
+</node>
+<node id="Iamais">
+  <data key="d0">PER</data>
+</node>
+<node id="Danz">
+  <data key="d0">PER</data>
+</node>
+<node id="sire.">
+  <data key="d0">TITLE</data>
+</node>
+<node id="Ruie��c">
+  <data key="d0">PER</data>
+</node>
+<node id="E">
+  <data key="d0">PER</data>
+</node>
+<node id="Aartut">
+  <data key="d0">PER</data>
+</node>
+<node id="Aufemen">
+  <data key="d0">PER</data>
+</node>
+<edge source="Si" target="sire">
+  <data key="d1">EST</data>
+  <data key="d2">fu</data>
+</edge>
+</graph></graphml>
