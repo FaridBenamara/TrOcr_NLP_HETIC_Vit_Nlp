@@ -121,10 +121,10 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
     import matplotlib.pyplot as plt
     import streamlit as st
 
-    # Charge les clés API depuis un fichier .env local (jamais commité) si présent.
+    # Charge les clés API depuis le .env à la racine du dépôt (jamais commité) si présent.
     try:
         from dotenv import load_dotenv
-        load_dotenv()
+        load_dotenv(RACINE / ".env")
     except ImportError:
         pass
 
