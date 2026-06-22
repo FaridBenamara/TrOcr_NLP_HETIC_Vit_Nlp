@@ -70,8 +70,15 @@ def traiter(
     doc: dict[str, Any],
     seuil: float = 0.70,
     gazetteer: dict[str, set[str]] | None = None,
+    scorer=None,
 ) -> dict[str, Any]:
     """Exécute le Volet 2 et renvoie tous les détails utiles à l'affichage.
+
+    Args:
+        doc: Data contract.
+        seuil: Seuil de confiance pour la correction caractère.
+        gazetteer: Entités connues (NER).
+        scorer: Sélecteur contextuel MLM optionnel (CamemBERT) pour la correction lexicale.
 
     Returns:
         Dict avec ``brut``, ``normalise``, ``corrige`` (listes de textes),
@@ -84,7 +91,7 @@ def traiter(
 
     corrige, corrections = [], []
     for ligne, tn in zip(lignes, normalise):
-        r = correction.corriger_ligne({**ligne, "texte": tn}, lex, seuil_confiance=seuil)
+        r = correction.corriger_ligne({**ligne, "texte": tn}, lex, scorer=scorer, seuil_confiance=seuil)
         corrige.append(r["texte"])
         corrections.append(r)
 
@@ -128,6 +135,11 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
         )
         seuil = st.slider("Seuil de confiance (correction caractère)", 0.0, 1.0, 0.70, 0.05)
         util_gaz = st.checkbox("Utiliser le gazetteer", value=GAZETTEER_DEFAUT.exists())
+        use_mlm = st.checkbox(
+            "Correction contextuelle CamemBERT (MLM)",
+            help="Re-scoring des candidats par un modèle de langue. Lent au 1er chargement (~1 min sur CPU).",
+        )
+        mlm_model = st.text_input("Modèle MLM", value="almanach/camembert-base") if use_mlm else None
         st.markdown("---")
         st.metric("CER du modèle (test scellé)", "13,46 %", "seuil < 15 %")
 
@@ -143,7 +155,31 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
         gazetteer = {t: set(v) for t, v in brut.items()}
 
     stats = stats_confiance(doc)
-    res = traiter(doc, seuil=seuil, gazetteer=gazetteer)
+
+    # Chargement paresseux + mis en cache (session) du scorer MLM CamemBERT.
+    scorer = None
+    if use_mlm:
+        cle = f"scorer::{mlm_model}"
+        if cle not in st.session_state:
+            with st.spinner(f"Chargement de {mlm_model} (CPU, ~1 min au 1er appel)…"):
+                try:
+                    from trocr_nlp.nlp import correction as _corr
+                    st.session_state[cle] = _corr.construire_scorer_mlm(mlm_model)
+                except Exception as exc:  # torch/transformers absents, réseau…
+                    st.session_state[cle] = None
+                    st.sidebar.warning(f"MLM indisponible : {exc}")
+        scorer = st.session_state.get(cle)
+
+    # Analyse recalculée seulement si un paramètre change (évite de refaire le MLM à chaque clic).
+    sig = (chemin, round(seuil, 2), bool(gazetteer), bool(use_mlm and scorer), str(mlm_model))
+    if st.session_state.get("analyse_sig") != sig:
+        with st.spinner("Analyse du corpus…"):
+            st.session_state["analyse"] = traiter(doc, seuil=seuil, gazetteer=gazetteer, scorer=scorer)
+        st.session_state["analyse_sig"] = sig
+    res = st.session_state["analyse"]
+    if use_mlm and scorer:
+        st.sidebar.success("CamemBERT MLM actif ✔")
+
     a_relire = lignes_a_relire(doc, seuil_review)
     taux = len(a_relire) / stats["n"] if stats["n"] else 0.0
 
@@ -189,7 +225,30 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
         else:
             st.write("Aucune correction sur cette ligne.")
         n_corr = sum(1 for c in res["corrections"] if c["corrections_char"] or c["corrections_mot"])
-        st.info(f"{n_corr}/{len(res['brut'])} lignes corrigées.")
+        actif = " (+ CamemBERT MLM)" if use_mlm and scorer else ""
+        st.info(f"{n_corr}/{len(res['brut'])} lignes corrigées{actif}.")
+
+        st.markdown("---")
+        with st.expander("🤖 Correction générative par LLM (optionnel — clé API requise)"):
+            from trocr_nlp.nlp import llm_correction
+            c1, c2 = st.columns([2, 1])
+            prov = c1.selectbox("Fournisseur", ["(aucun)", "anthropic", "gemini", "openai"],
+                                help="anthropic = Claude (recommandé). Clé lue dans une variable d'environnement.")
+            nmax = c2.number_input("Lignes à envoyer", 1, 40, 8)
+            st.caption("⚠️ Envoie les transcriptions à un service externe (clé API, coût, débit).")
+            if prov != "(aucun)" and st.button("Lancer la correction LLM"):
+                try:
+                    appeler = llm_correction.construire_appel(prov)
+                    with st.spinner(f"Appel {prov} sur {int(nmax)} lignes…"):
+                        out = llm_correction.corriger_llm(res["corrige"][: int(nmax)], appeler)
+                    st.dataframe(
+                        [{"avant": o["avant"], "après (LLM)": o["apres"],
+                          "modifié": o["modifie"], "erreur": o.get("erreur", "")} for o in out],
+                        use_container_width=True,
+                    )
+                except Exception as exc:
+                    st.error(f"LLM indisponible : {exc}\n"
+                             "Clé API définie ? (ANTHROPIC_API_KEY / GEMINI_API_KEY / OPENAI_API_KEY)")
 
     with t4:
         st.subheader("Entités reconnues")
