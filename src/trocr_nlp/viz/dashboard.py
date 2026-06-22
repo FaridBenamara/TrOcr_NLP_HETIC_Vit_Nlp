@@ -121,6 +121,13 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
     import matplotlib.pyplot as plt
     import streamlit as st
 
+    # Charge les clés API depuis un fichier .env local (jamais commité) si présent.
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()
+    except ImportError:
+        pass
+
     st.set_page_config(page_title="TrOcr_NLP HETIC — Manuscrits médiévaux",
                        page_icon="📜", layout="wide")
     st.title("📜 Transcription & analyse de manuscrits médiévaux français")

@@ -14,6 +14,7 @@ lxml>=5.1
 networkx>=3.2
 pyyaml>=6.0
 matplotlib>=3.8
+python-dotenv>=1.0
 
 # Entraînement / inférence TrOCR (pile figée)
 transformers==4.46.3

@@ -12,6 +12,10 @@ dist/
 venv/
 env/
 
+# Secrets — NE JAMAIS committer les clés API
+.env
+*.key
+
 # Modèles / checkpoints lourds (HuggingFace + lien, pas dans git)
 *.pt
 *.bin
