@@ -91,6 +91,17 @@ Charge le data contract, montre la distribution de confiance, les transcriptions
 surlignées, la normalisation → correction, les entités/relations, le graphe et un
 extrait TEI — en direct sur les vraies données.
 
+### Publier le modèle sur Hugging Face
+
+```bash
+pip install huggingface_hub
+# renseigner HF_TOKEN (token WRITE) et HF_MODEL_ID dans .env, puis :
+python scripts/publish_hf.py \
+    --adapter chemin/vers/trocr-fr-lora-final \
+    --repo-id VOTRE_USER/trocr-catmus-french-2026
+```
+La model card publiée est `huggingface/README.md` (métadonnées + usage + résultats).
+
 ### Tests
 
 ```bash
