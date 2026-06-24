@@ -1,0 +1,1596 @@
+{
+  "langue": "fro (stanza SRCMF)",
+  "n_lignes": 30,
+  "distribution_upos": {
+    "VERB": 56,
+    "NOUN": 47,
+    "ADV": 37,
+    "PUNCT": 31,
+    "PRON": 30,
+    "DET": 23,
+    "ADP": 22,
+    "ADJ": 10,
+    "SCONJ": 9,
+    "CCONJ": 8,
+    "AUX": 5,
+    "PROPN": 5,
+    "NUM": 2
+  },
+  "lignes": [
+    {
+      "texte": "Q uant ueit li pere que mais naurad enfant.",
+      "tokens": [
+        {
+          "texte": "Q",
+          "upos": "CCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "uant",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "ueit",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "li",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "pere",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "que",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "mais",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "naurad",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "enfant",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "mere de sui seguur celeste. Que plus ad li",
+      "tokens": [
+        {
+          "texte": "mere",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "de",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "sui",
+          "upos": "AUX",
+          "lemme": null
+        },
+        {
+          "texte": "seguur",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "celeste",
+          "upos": "ADJ",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Que",
+          "upos": "PRON",
+          "lemme": "que"
+        },
+        {
+          "texte": "plus",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "ad",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "li",
+          "upos": "PRON",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "isnelement. Ia lespusa. ¶ alens gentement.",
+      "tokens": [
+        {
+          "texte": "isnelement",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Ia",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "lespusa.",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "¶",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "alens",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "gentement",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "guarins Quin fait d��tent clempere setuist",
+      "tokens": [
+        {
+          "texte": "guarins",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "Quin",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "fait",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "d��tent",
+          "upos": "VERB",
+          "lemme": "detenir"
+        },
+        {
+          "texte": "clempere",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "setuist",
+          "upos": "VERB",
+          "lemme": "setoistier"
+        }
+      ]
+    },
+    {
+      "texte": "noble grant. I ud la pulcele de mult al",
+      "tokens": [
+        {
+          "texte": "noble",
+          "upos": "ADJ",
+          "lemme": null
+        },
+        {
+          "texte": "grant",
+          "upos": "ADJ",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "I",
+          "upos": "ADV",
+          "lemme": "i"
+        },
+        {
+          "texte": "ud",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "la",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "pulcele",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "de",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "mult",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "al",
+          "upos": "PRON",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "culchier. aun respunc al quant deu del cel.",
+      "tokens": [
+        {
+          "texte": "culchier.",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "aun",
+          "upos": "AUX",
+          "lemme": null
+        },
+        {
+          "texte": "respunc",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "al",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "quant",
+          "upos": "SCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "deu",
+          "upos": "PROPN",
+          "lemme": null
+        },
+        {
+          "texte": "del",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "cel",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "m mais de cel fait ne uolfist il neient. ne tut en tut",
+      "tokens": [
+        {
+          "texte": "m",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "mais",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "de",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "cel",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "fait",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "ne",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "uolfist",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "il",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "neient",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "ne",
+          "upos": "CCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "tut",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "en",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "tut",
+          "upos": "PRON",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "a deu a sun tant. Quant le nir pas e fu",
+      "tokens": [
+        {
+          "texte": "a",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "deu",
+          "upos": "PROPN",
+          "lemme": null
+        },
+        {
+          "texte": "a",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "sun",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "tant",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Quant",
+          "upos": "SCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "le",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "nir",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "pas",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "e",
+          "upos": "CCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "fu",
+          "upos": "VERB",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "dumer a sun quant. duc li aplaide fille aun",
+      "tokens": [
+        {
+          "texte": "dumer",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "a",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "sun",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "quant",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "duc",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "li",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "aplaide",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "fille",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "aun",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "sa chambre d sa gentil mullier.",
+      "tokens": [
+        {
+          "texte": "sa",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "chambre",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "d",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "sa",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "gentil",
+          "upos": "ADJ",
+          "lemme": null
+        },
+        {
+          "texte": "mullier",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "Quant uit le lit esguarda la pulcele. Ornic li re",
+      "tokens": [
+        {
+          "texte": "Quant",
+          "upos": "SCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "uit",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "le",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "lit",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "esguarda",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "la",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "pulcele",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Ornic",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "li",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "re",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "pere que et en auant. Ia uolt femme",
+      "tokens": [
+        {
+          "texte": "pere",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "que",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "et",
+          "upos": "CCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "en",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "auant",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Ia",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "uolt",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "femme",
+          "upos": "NOUN",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "casemblement. Quanque unt afaire fait mlt��",
+      "tokens": [
+        {
+          "texte": "casemblement",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Quanque",
+          "upos": "PRON",
+          "lemme": "cantque"
+        },
+        {
+          "texte": "unt",
+          "upos": "AUX",
+          "lemme": null
+        },
+        {
+          "texte": "afaire",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "fait",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "mlt�",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "�",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "en que tute bien terreste. Od��s distil si grant",
+      "tokens": [
+        {
+          "texte": "en",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "que",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "tute",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "bien",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "terreste",
+          "upos": "ADJ",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Od��s",
+          "upos": "PROPN",
+          "lemme": null
+        },
+        {
+          "texte": "distil",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "si",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "grant",
+          "upos": "ADJ",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "tu ammie. se dist li pere filz kar te uait",
+      "tokens": [
+        {
+          "texte": "tu",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "ammie",
+          "upos": "VERB",
+          "lemme": "ammïer"
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "se",
+          "upos": "SCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "dist",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "li",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "pere",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "filz",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "kar",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "te",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "uait",
+          "upos": "VERB",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "en unt li duc��� parle. Pur lur enfant quin",
+      "tokens": [
+        {
+          "texte": "en",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "unt",
+          "upos": "AUX",
+          "lemme": null
+        },
+        {
+          "texte": "li",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "duc���",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "parle",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Pur",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "lur",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "enfant",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "quin",
+          "upos": "VERB",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "pechie ma. tens. Se or ne menfluz or chier",
+      "tokens": [
+        {
+          "texte": "pechie",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "ma.",
+          "upos": "ADJ",
+          "lemme": null
+        },
+        {
+          "texte": "tens",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Se",
+          "upos": "SCONJ",
+          "lemme": "se"
+        },
+        {
+          "texte": "or",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "ne",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "menfluz",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "or",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "chier",
+          "upos": "ADJ",
+          "lemme": "chier"
+        }
+      ]
+    },
+    {
+      "texte": "adaparlet. La porte uie u prist mlt�� ablasmet.",
+      "tokens": [
+        {
+          "texte": "adaparlet",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "La",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "porte",
+          "upos": "NOUN",
+          "lemme": "porte"
+        },
+        {
+          "texte": "uie",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "u",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "prist",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "mlt��",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "ablasmet",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "orent amdui rume. d�� nz aleris laprent",
+      "tokens": [
+        {
+          "texte": "orent",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "amdui",
+          "upos": "NUM",
+          "lemme": null
+        },
+        {
+          "texte": "rume.",
+          "upos": "NUM",
+          "lemme": null
+        },
+        {
+          "texte": "d��",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "nz",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "aleris",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "laprent",
+          "upos": "VERB",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "Ne ho��st u enter fun pert pur chier ��� uait en",
+      "tokens": [
+        {
+          "texte": "Ne",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "ho��st",
+          "upos": "VERB",
+          "lemme": "höir"
+        },
+        {
+          "texte": "u",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "enter",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "fun",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "pert",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "pur",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "chier",
+          "upos": "ADJ",
+          "lemme": "chier"
+        },
+        {
+          "texte": "���",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "uait",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "en",
+          "upos": "ADV",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "f or aleris que il parainsa tant. d une se pur",
+      "tokens": [
+        {
+          "texte": "f",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "or",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "aleris",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "que",
+          "upos": "SCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "il",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "parainsa",
+          "upos": "VERB",
+          "lemme": "paroir"
+        },
+        {
+          "texte": "tant.",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "d",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "une",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "se",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "pur",
+          "upos": "NOUN",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "ot plus enfant sil mult en c��uierte. t ensemble",
+      "tokens": [
+        {
+          "texte": "ot",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "plus",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "enfant",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "sil",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "mult",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "en",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "c��uierte.",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "t",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "ensemble",
+          "upos": "ADV",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "tant que il sen fait turnez. or mei pulcele",
+      "tokens": [
+        {
+          "texte": "tant",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "que",
+          "upos": "SCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "il",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "sen",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "fait",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "turnez",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "or",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "mei",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "pulcele",
+          "upos": "NOUN",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "que tie��enperde. Quant en la chambre fure��t",
+      "tokens": [
+        {
+          "texte": "que",
+          "upos": "CCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "tie�",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "�enperde",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Quant",
+          "upos": "SCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "en",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "la",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "chambre",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "fure��t",
+          "upos": "VERB",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "d e la celeste li muistra ueit. Kar lui iert",
+      "tokens": [
+        {
+          "texte": "d",
+          "upos": "PROPN",
+          "lemme": null
+        },
+        {
+          "texte": "e",
+          "upos": "CCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "la",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "celeste",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "li",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "muistra",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "ueit",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Kar",
+          "upos": "CCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "lui",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "iert",
+          "upos": "VERB",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "isoient ensemble. II ment le pere de lur",
+      "tokens": [
+        {
+          "texte": "isoient",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "ensemble",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "II",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": "ment",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "le",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "pere",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "de",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "lur",
+          "upos": "PRON",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "parente. fille aun une de rume la cite.",
+      "tokens": [
+        {
+          "texte": "parente.",
+          "upos": "ADJ",
+          "lemme": null
+        },
+        {
+          "texte": "fille",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "aun",
+          "upos": "AUX",
+          "lemme": null
+        },
+        {
+          "texte": "une",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "de",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "rume",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "la",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "cite",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "que cil le uoldrent honutrer. Certes dist il",
+      "tokens": [
+        {
+          "texte": "que",
+          "upos": "CCONJ",
+          "lemme": null
+        },
+        {
+          "texte": "cil",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "le",
+          "upos": "PRON",
+          "lemme": null
+        },
+        {
+          "texte": "uoldrent",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "honutrer",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Certes",
+          "upos": "ADV",
+          "lemme": "certes"
+        },
+        {
+          "texte": "dist",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "il",
+          "upos": "PRON",
+          "lemme": null
+        }
+      ]
+    },
+    {
+      "texte": "lessample par trestut cel mais. Que cele",
+      "tokens": [
+        {
+          "texte": "lessample",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "par",
+          "upos": "ADP",
+          "lemme": null
+        },
+        {
+          "texte": "trestut",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "cel",
+          "upos": "DET",
+          "lemme": null
+        },
+        {
+          "texte": "mais",
+          "upos": "ADV",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        },
+        {
+          "texte": "Que",
+          "upos": "SCONJ",
+          "lemme": "que"
+        },
+        {
+          "texte": "cele",
+          "upos": "PRON",
+          "lemme": "cel"
+        }
+      ]
+    },
+    {
+      "texte": "ueit alarine lisers deu uint errant.",
+      "tokens": [
+        {
+          "texte": "ueit",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "alarine",
+          "upos": "NOUN",
+          "lemme": null
+        },
+        {
+          "texte": "lisers",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "deu",
+          "upos": "PROPN",
+          "lemme": null
+        },
+        {
+          "texte": "uint",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": "errant",
+          "upos": "VERB",
+          "lemme": null
+        },
+        {
+          "texte": ".",
+          "upos": "PUNCT",
+          "lemme": null
+        }
+      ]
+    }
+  ]
+}

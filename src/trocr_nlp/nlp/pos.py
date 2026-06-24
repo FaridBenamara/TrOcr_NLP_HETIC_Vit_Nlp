@@ -10,28 +10,34 @@ from __future__ import annotations
 from typing import Any
 
 
-def charger_pipeline(langue: str = "frm", processors: str = "tokenize,pos,lemma"):
+def charger_pipeline(langue: str = "fro", processors: str = "tokenize,pos,lemma"):
     """Charge un pipeline stanza (télécharge le modèle au 1er appel).
 
     Args:
-        langue: Code langue stanza (``frm`` = moyen français).
-        processors: Chaîne des processeurs stanza.
+        langue: Code langue stanza. Défaut ``fro`` (ancien français, treebank SRCMF —
+            testé et adapté au corpus) ; alternatives ``frm`` (moyen français) ou ``fr``.
+        processors: Processeurs souhaités. Si la lemmatisation n'est pas disponible pour
+            la langue, on retombe automatiquement sur ``tokenize,pos``.
 
     Returns:
-        Un ``stanza.Pipeline`` prêt à l'emploi.
+        Un ``stanza.Pipeline`` prêt à l'emploi (POS + lemmes quand disponibles).
 
     Raises:
         ImportError: Si ``stanza`` n'est pas installé.
+        RuntimeError: Si aucun pipeline POS n'a pu être construit pour la langue.
     """
     try:
         import stanza
     except ImportError as exc:  # pragma: no cover
         raise ImportError("charger_pipeline nécessite 'stanza' (pip install stanza).") from exc
-    try:
-        return stanza.Pipeline(lang=langue, processors=processors, verbose=False)
-    except Exception:  # modèle non téléchargé
-        stanza.download(langue, processors=processors, verbose=False)
-        return stanza.Pipeline(lang=langue, processors=processors, verbose=False)
+
+    for procs in (processors, "tokenize,pos"):
+        try:
+            stanza.download(langue, processors=procs, verbose=False)
+            return stanza.Pipeline(lang=langue, processors=procs, verbose=False, download_method=None)
+        except Exception:
+            continue
+    raise RuntimeError(f"stanza : impossible de charger un pipeline POS pour la langue '{langue}'.")
 
 
 def analyser(texte: str, pipeline) -> list[dict[str, Any]]:
