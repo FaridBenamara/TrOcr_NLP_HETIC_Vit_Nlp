@@ -197,3 +197,51 @@ def predire_transformers(texte: str, model, tokenizer) -> list[dict[str, Any]]:
             labels_mots[wid] = id2label[preds[pos]]
         precedent = wid
     return entites_depuis_bio(list(zip(mots, labels_mots)))
+
+
+# Correspondance des types d'un modèle médiéval (PERS…) vers notre schéma.
+_CARTE_TYPES = {"PERS": "PER", "PER": "PER", "LOC": "LOC", "ORG": "ORG", "DATE": "DATE", "MISC": "MISC"}
+
+
+def charger_ner_medieval(model_id: str = "magistermilitum/roberta-multilingual-medieval-ner"):
+    """Charge un pipeline NER **médiéval pré-entraîné** (au-delà du gazetteer).
+
+    Args:
+        model_id: Modèle token-classification HuggingFace (défaut : NER médiéval
+            multilingue de Magister Militum).
+
+    Returns:
+        Un pipeline ``transformers`` de token-classification (agrégation ``simple``).
+
+    Raises:
+        ImportError: Si transformers/torch/sentencepiece ne sont pas installés.
+    """
+    try:
+        from transformers import AutoModelForTokenClassification, AutoTokenizer, pipeline
+    except ImportError as exc:  # pragma: no cover
+        raise ImportError("charger_ner_medieval nécessite transformers, torch et sentencepiece.") from exc
+    tok = AutoTokenizer.from_pretrained(model_id)
+    mdl = AutoModelForTokenClassification.from_pretrained(model_id)
+    return pipeline("token-classification", model=mdl, tokenizer=tok, aggregation_strategy="simple")
+
+
+def predire_ner_hf(texte: str, ner_pipeline, seuil: float = 0.5) -> list[dict[str, Any]]:
+    """Entités via un pipeline HF pré-entraîné, mappées vers notre schéma (PERS -> PER).
+
+    Args:
+        texte: Texte à annoter.
+        ner_pipeline: Pipeline issu de :func:`charger_ner_medieval`.
+        seuil: Score minimal pour conserver une entité.
+
+    Returns:
+        Liste d'entités ``{"texte", "type", "score"}``.
+    """
+    entites = []
+    for e in ner_pipeline(texte):
+        if float(e["score"]) >= seuil:
+            entites.append({
+                "texte": e["word"],
+                "type": _CARTE_TYPES.get(e["entity_group"], e["entity_group"]),
+                "score": round(float(e["score"]), 3),
+            })
+    return entites

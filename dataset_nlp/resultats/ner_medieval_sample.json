@@ -1,0 +1,106 @@
+{
+  "modele": "magistermilitum/roberta-multilingual-medieval-ner",
+  "n_lignes": 300,
+  "entites_par_type": {
+    "PER": 9,
+    "LOC": 1
+  },
+  "total": 10,
+  "lignes_avec_entites": [
+    {
+      "texte": "Orent le uant laissent curre par mer.",
+      "entites": [
+        {
+          "texte": "O",
+          "type": "PER",
+          "score": 0.989
+        },
+        {
+          "texte": "rent",
+          "type": "PER",
+          "score": 0.543
+        }
+      ]
+    },
+    {
+      "texte": "genere: Bel cum li ment se��urne ���uient.",
+      "entites": [
+        {
+          "texte": "Bel",
+          "type": "PER",
+          "score": 0.999
+        }
+      ]
+    },
+    {
+      "texte": "pere lamad li emperere. Mullier li duna",
+      "entites": [
+        {
+          "texte": "Mul",
+          "type": "PER",
+          "score": 0.854
+        }
+      ]
+    },
+    {
+      "texte": "le d��ment sa porte. Lisers sun pere qui en",
+      "entites": [
+        {
+          "texte": "Lise",
+          "type": "PER",
+          "score": 0.996
+        }
+      ]
+    },
+    {
+      "texte": "Grabacuti. a ne se cirruce cil saiucsimes",
+      "entites": [
+        {
+          "texte": "Grab",
+          "type": "PER",
+          "score": 0.89
+        }
+      ]
+    },
+    {
+      "texte": "fait huintresoq��q��ntle�� cuntree�� Souuent le",
+      "entites": [
+        {
+          "texte": "Souuent le",
+          "type": "PER",
+          "score": 0.963
+        }
+      ]
+    },
+    {
+      "texte": "d reit atarsis euundrent pur errant. Iluec",
+      "entites": [
+        {
+          "texte": "Il",
+          "type": "PER",
+          "score": 0.909
+        }
+      ]
+    },
+    {
+      "texte": "s i lirequerent cansel de cele chose. Teltour",
+      "entites": [
+        {
+          "texte": "Teltour",
+          "type": "LOC",
+          "score": 0.888
+        }
+      ]
+    },
+    {
+      "texte": "par sun dreit sun li marina. Aufemen",
+      "entites": [
+        {
+          "texte": "Auf",
+          "type": "PER",
+          "score": 0.889
+        }
+      ]
+    }
+  ]
+}
