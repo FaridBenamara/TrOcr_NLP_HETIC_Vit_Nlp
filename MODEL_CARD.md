@@ -20,10 +20,10 @@ Convention semi-diplomatique, NFC. SHA-256 train `11a7b277…c26c`, seed 42.
 Variante : r=32, α=64 + augmentation (contraste, rotation ±2°, bruit), comparaison
 r=16 vs r=32 par **test de McNemar**.
 
-## Performances (test scellé, n=500)
-CER **13,46 %** (IC95 % bootstrap [12,70 ; 14,28]) · WER 43,80 % · baseline 76,7 %.
+## Performances (test scellé **complet**, n=4135)
+CER **14,51 %** (IC95 % bootstrap [14,19 ; 14,85]) · WER 44,28 % · baseline 76,7 % (÷5,3).
 
 ## Limitations & biais
 Biais 13ᵉ–15ᵉ s. / *Textualis* ; WER élevé ; qualité page-entière dépendante de la
-segmentation (projection → Kraken BLLA prévu) ; éval sur 500 lignes ; erreurs
-résiduelles = lettres visuellement proches (c/e, n/u). Usage recherche non commerciale.
+segmentation (projection → Kraken BLLA prévu) ; erreurs résiduelles = lettres
+visuellement proches (c/e, n/u). Usage recherche non commerciale.

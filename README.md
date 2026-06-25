@@ -19,14 +19,14 @@ Corpus : **CATMuS Medieval** (sous-ensemble français).
 
 ## Résultats
 
-**Volet 1 (HTR)** — test scellé CATMuS FR, n=500 :
+**Volet 1 (HTR)** — test scellé CATMuS FR **complet, n=4135** :
 
 | Indicateur | Valeur | Seuil brief | Statut |
 |---|---|---|---|
-| CER | **13,46 %** · IC95 % [12,70 ; 14,28] | < 15 % | ✅ |
-| WER | 43,80 % | < 25 % | ⚠️ axe d'amélioration |
-| Lignes `needs_review` (seuil 0,70) | 18,7 % | < 20 % | ✅ |
-| Baseline sans fine-tuning | 76,7 % | — | ÷5,7 |
+| CER | **14,51 %** · IC95 % [14,19 ; 14,85] | < 15 % | ✅ |
+| WER | 44,28 % | < 25 % | ⚠️ axe d'amélioration |
+| Lignes `needs_review` (seuil 0,70) | 8,9–18,7 % | < 20 % | ✅ |
+| Baseline sans fine-tuning | 76,7 % | — | ÷5,3 |
 
 **Volet 2 (NLP)** — exécuté sur les **300 lignes réelles** du data contract :
 
@@ -140,7 +140,7 @@ experiments/journal.jsonl
 
 ## Honnêteté scientifique (limites)
 
-- Éval HTR sur un **échantillon de 500 lignes** du test (pas le test complet).
+- Éval HTR sur le **test scellé complet (4 135 lignes)** — CER 14,51 %, IC95 % serré.
 - **WER élevé** (43,8 %), cohérent avec le médiéval (une lettre fausse invalide le mot).
 - **Segmentation page entière** = maillon faible (projection) → Kraken BLLA prévu.
 - NER par **gazetteer/règles** par défaut (F1 modeste, assumé) ; fine-tuning CamemBERT médiéval à venir.

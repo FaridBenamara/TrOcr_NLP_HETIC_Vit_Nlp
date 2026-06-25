@@ -7,6 +7,8 @@
 \usepackage{hyperref}
 \usepackage{graphicx}
 \usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{caption}
 
 \title{Transcription automatique et analyse linguistique de manuscrits\\
 médiévaux français : un pipeline HTR (TrOCR+LoRA) et NLP reproductible}
@@ -20,76 +22,95 @@ médiévaux français : un pipeline HTR (TrOCR+LoRA) et NLP reproductible}
 \begin{abstract}
 Nous présentons un pipeline complet et reproductible de traitement de manuscrits
 médiévaux français, du pixel au sens. Le volet vision (HTR) fine-tune
-\texttt{trocr-base-handwritten} par LoRA sur le sous-ensemble français du corpus
-CATMuS Medieval et atteint un \textbf{CER de 13,46\,\%} (IC 95\,\% bootstrap
-$[12{,}70\,;14{,}28]$) sur un test scellé, contre 76,7\,\% pour le modèle générique
---- une division du taux d'erreur par 5,7. Le volet NLP ingère un \emph{data contract}
-JSON portant, par caractère, la confiance et des candidats alternatifs, et enchaîne
-normalisation par règles, correction guidée par la confiance, reconnaissance d'entités
-(schéma BIO), extraction de relations, graphe de connaissances et export TEI. En
-l'absence de vérité terrain sur les manuscrits BnF, nous évaluons l'apport de chaque
-étape par une méthode de \emph{CER relatif} entre versions successives. Le code, les
-tests et les données de reproduction sont fournis.
+\texttt{trocr-base-handwritten} par adaptation de rang faible (LoRA) sur le
+sous-ensemble français du corpus CATMuS Medieval, et atteint un \textbf{CER de
+14,51\,\%} (intervalle de confiance à 95\,\% par bootstrap $[14{,}19\,;14{,}85]$)
+sur le test scellé \emph{complet} (4\,135 lignes), contre 76,7\,\% pour le modèle
+générique --- une division du taux d'erreur par 5,3. Le volet linguistique (NLP) ingère un \emph{data contract}
+JSON validé par schéma, portant par caractère la confiance et des candidats
+alternatifs, et enchaîne : normalisation par règles, correction guidée par la
+confiance (candidats du HTR, lexique, puis modèle de langue masqué CamemBERT et,
+optionnellement, un LLM génératif), reconnaissance d'entités (schéma BIO, gazetteer
+et modèle médiéval pré-entraîné), étiquetage morpho-syntaxique (stanza, ancien
+français), extraction de relations, graphe de connaissances et export TEI. En
+l'absence de vérité terrain sur les manuscrits, nous évaluons l'apport de chaque
+étape par un \emph{CER relatif} entre versions successives. Nous documentons
+franchement les limites, notamment la propagation des erreurs OCR vers l'analyse
+linguistique. Le code, les tests et les données de reproduction sont fournis.
 \end{abstract}
 
 \section{Introduction}
-Les bibliothèques patrimoniales ont numérisé des centaines de milliers de pages, mais
-une image n'est pas un texte : sans transcription, ni recherche plein texte ni analyse.
-La transcription manuelle par des paléographes ($\sim$50~euros/h) ne passe pas à
-l'échelle. Nous montrons comment, à partir d'un corpus de vérité terrain existant
-(CATMuS Medieval), on obtient une transcription automatique exploitable, puis une
-analyse linguistique, avec une exigence de reproductibilité et d'honnêteté sur les
-limites. Nos contributions : (i)~un pipeline HTR TrOCR+LoRA validé ($<15\,\%$ CER) ;
-(ii)~un \emph{data contract} calibré (confiance et candidats par caractère) ; (iii)~un
-volet NLP dont la correction exploite ce signal ; (iv)~une évaluation relative sans
-vérité terrain.
+Les bibliothèques patrimoniales ont numérisé des centaines de milliers de pages de
+manuscrits, mais une image n'est pas un texte : sans transcription, ni recherche
+plein texte ni analyse linguistique ne sont possibles. La transcription manuelle
+par des paléographes ($\sim$50~euros/h) ne passe pas à l'échelle. Ce travail montre
+comment, à partir d'un corpus de vérité terrain existant (CATMuS Medieval), on
+obtient une transcription automatique exploitable, puis une analyse linguistique,
+avec une exigence de reproductibilité et d'honnêteté sur les limites.
+
+\paragraph{Contributions.} (i)~un pipeline HTR TrOCR+LoRA validé ($<15\,\%$ CER) ;
+(ii)~un \emph{data contract} calibré (confiance et candidats par caractère, drapeau
+de relecture) ; (iii)~un volet NLP dont la correction exploite ce signal et
+s'enrichit d'un modèle de langue masqué puis, en option, d'un LLM ; (iv)~une chaîne
+NER / POS / relations / graphe / TEI ; (v)~une méthodologie d'évaluation relative
+sans vérité terrain et une analyse d'erreurs de la propagation OCR $\rightarrow$ NLP.
 
 \section{État de l'art}
 Deux familles d'architectures HTR dominent : les moteurs CTC/CRNN (Kraken) et les
 transformeurs encodeur–décodeur (TrOCR). Les corpus médiévaux de référence (CREMMA,
-CATMuS) fournissent des lignes transcrites normalisées. Les métriques usuelles sont le
-CER et le WER, complétées par des intervalles de confiance (bootstrap) et le test de
+CATMuS) fournissent des lignes transcrites normalisées. Les métriques usuelles sont
+le CER et le WER, complétées d'intervalles de confiance par bootstrap et du test de
 McNemar pour comparer deux variantes. Côté NLP historique, CamemBERT et ses variantes
-médiévales (D'AlemBERT) servent à la normalisation contextuelle et à la NER.
+médiévales (D'AlemBERT) servent à la normalisation contextuelle et à la NER ; stanza
+fournit l'analyse morpho-syntaxique de l'ancien et du moyen français.
 
 \section{Données}
 CATMuS Medieval, filtré sur le français (fichiers \texttt{L-Fre*}), splits officiels :
-49\,201 (train) / 2\,712 (validation) / 4\,135 (test). Convention semi-diplomatique,
-abréviations conservées, normalisation Unicode NFC. Le train est scellé par un
-hachage SHA-256 ; toutes les évaluations utilisent le test scellé, jamais vu pendant le
-développement. \textbf{Biais} : sur-représentation des XIIIe--XVe siècles et de
-l'écriture \emph{Textualis}.
+49\,201 (train) / 2\,712 (validation) / 4\,135 (test). Convention semi-diplomatique :
+les abréviations (et tironien, tilde nasal) sont conservées, l'encodage est normalisé
+en Unicode NFC. Le train est scellé par un hachage SHA-256
+(\texttt{11a7b277\ldots c26c}) ; toutes les évaluations utilisent le test scellé,
+jamais vu pendant le développement. \textbf{Biais de représentation} :
+sur-représentation des XIIIe--XVe siècles et de l'écriture \emph{Textualis}, d'où une
+fiabilité moindre sur les écritures rares et les XIe--XIIe siècles.
 
 \section{Méthodes}
-\paragraph{Prétraitement.} Correction d'inclinaison par maximisation de la variance du
-profil horizontal, CLAHE (contraste local), binarisation de Sauvola (fonds non
-uniformes).
-\paragraph{Segmentation.} Lignes par projection (repli) ou Kraken BLLA (baselines et
-polygones, export PAGE XML).
-\paragraph{HTR.} \texttt{trocr-base-handwritten} adapté par LoRA ($r=16$, $\alpha=32$,
-0,63\,\% des paramètres), 3 époques, \texttt{lr}~$10^{-4}$, bf16, sur une A100.
+\paragraph{Prétraitement.} Correction d'inclinaison par maximisation de la variance
+du profil horizontal, CLAHE (contraste local), binarisation de Sauvola (adaptée aux
+fonds anciens non uniformes où un seuil global échoue).
+\paragraph{Segmentation.} Lignes par projection horizontale (repli) ou Kraken BLLA
+(baselines et polygones de qualité), exportées en PAGE XML compatible eScriptorium.
+\paragraph{HTR.} \texttt{trocr-base-handwritten} (encodeur ViT + décodeur) adapté par
+LoRA ($r=16$, $\alpha=32$, cibles \texttt{query/value/q\_proj/v\_proj}) : seulement
+\textbf{0,63\,\%} des paramètres (2,1\,M / 336\,M) sont entraînés, 3 époques,
+\texttt{lr}~$10^{-4}$, bf16, sur une A100 ($\sim$50~min). On ne partage que
+l'adaptateur ($\sim$8~Mo), le modèle de base étant public.
 \paragraph{Data contract.} Chaque ligne porte texte, polygone, confiance globale et
 \emph{par caractère}, candidats alternatifs par caractère et un drapeau
-\texttt{needs\_review} calibré (seuil 0,70).
+\texttt{needs\_review} calibré (seuil 0,70). Le document est validé par un schéma JSON.
 \paragraph{NLP.} Normalisation par règles (NFC, u/v, i/j, s long, abréviations) ;
 correction guidée par la confiance (candidats caractère validés par le lexique, puis
-correction lexicale avec re-scoring MLM optionnel) ; NER BIO (gazetteer/règles, ou
-CamemBERT médiéval avec alignement $-100$ des sous-tokens) ; relations par règles ;
-graphe NetworkX ; export TEI.
+correction lexicale re-scorée par un MLM \textbf{CamemBERT}, et enfin une passe
+générative \textbf{LLM} optionnelle) ; NER (schéma BIO PER/LOC/DATE/ORG/TITLE, par
+gazetteer/règles \emph{et} par un modèle médiéval pré-entraîné, alignement $-100$ des
+sous-tokens) ; POS et lemmes (\textbf{stanza}, modèle ancien français \texttt{fro}) ;
+relations par règles lexico-syntaxiques ; graphe NetworkX ; export TEI.
 
 \section{Résultats}
+
+\subsection{Reconnaissance (HTR)}
 \begin{table}[h]\centering
 \begin{tabular}{lccc}
 \toprule
-Indicateur (test scellé, $n{=}500$) & Valeur & Seuil & Statut\\
+Indicateur (test scellé complet, $n{=}4135$) & Valeur & Seuil & Statut\\
 \midrule
-CER & 13,46\,\% (IC $[12{,}70;14{,}28]$) & $<15\,\%$ & atteint\\
-WER & 43,80\,\% & $<25\,\%$ & à améliorer\\
-\texttt{needs\_review} (seuil 0,70) & 18,7\,\% & $<20\,\%$ & atteint\\
+CER & 14,51\,\% (IC $[14{,}19;14{,}85]$) & $<15\,\%$ & atteint\\
+WER & 44,28\,\% & $<25\,\%$ & à améliorer\\
+\texttt{needs\_review} (seuil 0,70) & 8,9--18,7\,\% & $<20\,\%$ & atteint\\
 Baseline (sans fine-tuning) & 76,7\,\% & --- & référence\\
 \bottomrule
 \end{tabular}
-\caption{Performances HTR. Le fine-tuning divise le CER par 5,7.}
+\caption{Performances HTR sur le test scellé complet. Le fine-tuning divise le CER par 5,3.}
 \end{table}
 
 La confiance par ligne est fortement corrélée à l'erreur ($r=-0{,}775$) : relire les
@@ -99,38 +120,84 @@ lignes signalées contre 13,4\,\% sinon).
 \begin{figure}[h]\centering
 \includegraphics[width=0.49\linewidth]{figures/confiance_hist.png}
 \includegraphics[width=0.49\linewidth]{figures/cer_relatif.png}
-\caption{Gauche : distribution de la confiance par ligne (calibrée). Droite : CER relatif
-au texte brut, mesurant l'apport de chaque étape NLP en l'absence de vérité terrain.}
+\caption{Gauche : distribution de la confiance par ligne (calibrée). Droite : CER
+relatif au texte brut, mesurant l'apport de chaque étape NLP sans vérité terrain.}
 \end{figure}
 
-\paragraph{Volet NLP (300 lignes réelles).} La normalisation par règles modifie très peu le
-texte (CER relatif 0,02\,\%), tandis que la correction guidée par la confiance touche 244/300
-lignes (CER relatif 6,80\,\%). La NER par règles produit 139 entités (majoritairement PER) ;
-le F1 modeste est attendu sans modèle fine-tuné et constitue un résultat qualitatif discuté
-plus bas. Le CER relatif entre versions (brut $\rightarrow$ normalisé $\rightarrow$ corrigé)
-objective l'apport de chaque étape sans référence humaine.
+\subsection{Analyse linguistique (NLP, 300 lignes réelles)}
+La normalisation par règles modifie très peu le texte (CER relatif 0,02\,\%), tandis
+que la correction guidée par la confiance touche 244/300 lignes (CER relatif
+6,80\,\% ; 7,95\,\% avec le re-scoring CamemBERT). Le module génératif (Gemini, Claude)
+corrige les cas résiduels tout en préservant la graphie (ex. \emph{mere de sui}
+$\rightarrow$ \emph{mere de sun seigneur}).
+
+\paragraph{POS.} L'étiquetage stanza (ancien français) produit une distribution
+morpho-syntaxique cohérente sur 30 lignes : VERB (56), NOUN (47), ADV (37), PRON (30),
+DET (23), ADP (22), ADJ (10).
+
+\paragraph{NER.} Deux approches sont comparées. Le gazetteer/règles est précis mais de
+rappel limité. Le modèle médiéval pré-entraîné
+(\texttt{magistermilitum/roberta-multilingual-medieval-ner}) détecte 10 entités
+(9 PER, 1 LOC) sur 300 lignes, mais avec un fort taux de \textbf{faux positifs} :
+il étiquette comme personnes des fragments de mots issus de l'OCR bruité (« O » et
+« rent » extraits de \emph{Orent}, « Il », « Bel », « Souuent »). C'est une
+illustration directe de la \textbf{propagation d'erreurs HTR $\rightarrow$ NLP} :
+un texte bruité produit une NER bruitée. Ce constat, plutôt que masqué, est traité
+comme un résultat qualitatif.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.5\linewidth]{figures/entites_types.png}
+\caption{Entités reconnues par type sur le corpus (NER par règles).}
+\end{figure}
 
 \section{Discussion}
 Le maillon faible n'est pas le HTR mais la segmentation page-entière (la projection se
 dégrade sur les fonds denses), d'où le passage prévu à Kraken BLLA. Le WER élevé est
-cohérent avec le médiéval. Notre encodeur visuel généralise au-delà du français
-(lecture partielle de gothique allemande sur le Codex Manesse), signe d'une séparation
-perception/langue.
+cohérent avec le médiéval (une lettre fausse invalide le mot). L'encodeur visuel
+généralise au-delà du français (lecture partielle de gothique allemande sur le Codex
+Manesse), signe d'une séparation perception/langue. La faiblesse du NER par modèle
+tient à l'écart de distribution : les modèles médiévaux sont entraînés sur du texte
+propre, alors que notre entrée est bruitée ; corriger avant d'annoter atténue le
+problème, mais un fine-tuning sur la distribution bruitée serait requis pour une NER
+fiable. Enfin, la correction lexicale non supervisée (lexique auto-construit) est
+agressive : un lexique curé ou un modèle de langue médiéval amélioreraient la précision.
 
 \section{Conclusion et travaux futurs}
-Le pipeline livre un texte fidèle, localisé et calibré, matière première du volet NLP.
-Perspectives : Kraken BLLA + mesure d'IoU, run $r=32$ avec augmentation (McNemar),
-fine-tuning CamemBERT médiéval pour la NER, publication du modèle sur HuggingFace.
+Le pipeline livre un texte fidèle, localisé et calibré, matière première du volet NLP,
+et une chaîne d'analyse complète jusqu'au TEI. Perspectives : segmentation Kraken BLLA
+et mesure d'IoU, fine-tuning d'un CamemBERT médiéval pour la NER (afin de réduire les
+faux positifs sur texte bruité), et amélioration du WER.
 
 \section*{Reproductibilité}
-Code, tests \texttt{pytest}, dépendances figées et SHA-256 du train fournis. Seed 42.
+Code, tests \texttt{pytest} (51 tests), dépendances figées, seed 42 et SHA-256 du
+train fournis. Modèle publié sur Hugging Face (lien dans le dépôt). Data contract et
+sorties NLP versionnés.
 
 \begin{thebibliography}{9}
 \bibitem{trocr} Li et al., \emph{TrOCR: Transformer-based OCR with Pre-trained Models}, 2021.
 \bibitem{lora} Hu et al., \emph{LoRA: Low-Rank Adaptation of Large Language Models}, 2021.
 \bibitem{catmus} Clérice et al., \emph{CATMuS Medieval}, 2024.
 \bibitem{kraken} Kiessling, \emph{Kraken: a universal HTR engine}, 2019.
-\bibitem{camembert} Martin et al., \emph{CamemBERT}, 2020.
+\bibitem{camembert} Martin et al., \emph{CamemBERT: a Tasty French Language Model}, 2020.
+\bibitem{stanza} Qi et al., \emph{Stanza: A Python NLP Toolkit for Many Human Languages}, 2020.
 \end{thebibliography}
+
+\appendix
+\section{Exemples de transcription (test)}
+\begin{tabular}{ll}
+\toprule
+Référence & Prédiction\\
+\midrule
+\texttt{creature qui croira et sera baptiziez} & \texttt{cieratur qui ciouca et sera baptiziez}\\
+\texttt{Demande a ceulz a qui Ie ay parle} & \texttt{Denande a ceulz a que ie ay parle}\\
+\bottomrule
+\end{tabular}
+
+\section{Extrait du data contract (une ligne)}
+\begin{verbatim}
+{"id": "line_00042", "texte": "...", "confiance": 0.91,
+ "confiance_char": [0.99, 0.62, ...], "candidats_char": [["a","e"], ...],
+ "needs_review": false, "polygone": [[0,0],[w,0],[w,h],[0,h]]}
+\end{verbatim}
 
 \end{document}

@@ -148,7 +148,7 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
         )
         mlm_model = st.text_input("Modèle MLM", value="almanach/camembert-base") if use_mlm else None
         st.markdown("---")
-        st.metric("CER du modèle (test scellé)", "13,46 %", "seuil < 15 %")
+        st.metric("CER (test scellé complet, n=4135)", "14,51 %", "seuil < 15 %")
 
     try:
         doc = charger_doc(chemin)

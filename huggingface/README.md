@@ -32,10 +32,10 @@ model-index:
       type: CATMuS/medieval
     metrics:
     - type: cer
-      value: 13.46
+      value: 14.51
       name: Character Error Rate (%)
     - type: wer
-      value: 43.80
+      value: 44.28
       name: Word Error Rate (%)
 ---
 
@@ -47,12 +47,12 @@ entraîné sur le sous-ensemble français de **CATMuS Medieval**.
 
 Projet **MD5** — Master Data/IA, HETIC (Vision par ordinateur & NLP).
 
-## Résultats (test scellé CATMuS FR, n=500)
+## Résultats (test scellé CATMuS FR **complet**, n=4135)
 
 | Métrique | Valeur | IC 95 % (bootstrap) |
 |---|---|---|
-| **CER** | **13,46 %** | [12,70 ; 14,28] |
-| WER | 43,80 % | — |
+| **CER** | **14,51 %** | [14,19 ; 14,85] |
+| WER | 44,28 % | — |
 | Baseline (sans fine-tuning) | CER 76,7 % | — |
 
 ## Utilisation
