@@ -1,5 +1,7 @@
 # Model Card — `trocr-fr-lora`
 
+🤗 **Modèle publié : <https://huggingface.co/FaridBenamara/trocr-catmus-french-2026>**
+
 ## Résumé
 Adaptateur **LoRA** spécialisant `microsoft/trocr-base-handwritten` (encodeur ViT +
 décodeur) sur la transcription de **lignes** de manuscrits médiévaux **français**

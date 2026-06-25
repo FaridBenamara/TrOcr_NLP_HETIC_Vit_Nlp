@@ -19,4 +19,4 @@
 
 ## À finaliser avant rendu
 - [ ] Licence exacte de CATMuS et des manuscrits réutilisés.
-- [ ] Lien du modèle publié sur HuggingFace.
+- [x] Modèle publié : <https://huggingface.co/FaridBenamara/trocr-catmus-french-2026>

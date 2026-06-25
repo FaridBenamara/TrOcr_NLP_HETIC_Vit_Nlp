@@ -102,6 +102,8 @@ python scripts/publish_hf.py \
 ```
 La model card publiée est `huggingface/README.md` (métadonnées + usage + résultats).
 
+**🤗 Modèle publié : https://huggingface.co/FaridBenamara/trocr-catmus-french-2026**
+
 ### Tests
 
 ```bash

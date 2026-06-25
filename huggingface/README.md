@@ -63,7 +63,7 @@ from peft import PeftModel
 from PIL import Image
 import torch
 
-REPO = "VOTRE_USER/trocr-catmus-french-2026"     # cet identifiant
+REPO = "FaridBenamara/trocr-catmus-french-2026"  # cet identifiant
 BASE = "microsoft/trocr-base-handwritten"
 
 processor = TrOCRProcessor.from_pretrained(REPO)
