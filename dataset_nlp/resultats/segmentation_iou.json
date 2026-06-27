@@ -1,0 +1,27 @@
+{
+  "source": "CATMuS Medieval — 8 lignes réelles (test)",
+  "page_px": [
+    1033,
+    967
+  ],
+  "n_reference": 8,
+  "n_detectees": 9,
+  "iou_par_ligne": [
+    0.85,
+    0.875,
+    0.832,
+    0.827,
+    0.865,
+    0.87,
+    0.413,
+    0.803
+  ],
+  "iou_moyen": 0.792,
+  "seuil_brief": 0.75,
+  "atteint": true,
+  "pretraitement": {
+    "deskew_deg": 0.0,
+    "clahe": true,
+    "sauvola": true
+  }
+}

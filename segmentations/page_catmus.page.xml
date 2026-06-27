@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15">
+  <Metadata>
+    <Creator>htr-catmus-french-2026</Creator>
+  </Metadata>
+  <Page imageFilename="page_catmus.png" imageWidth="1033" imageHeight="967">
+    <TextRegion id="r0">
+      <Coords points="0,0 1033,0 1033,967 0,967"/>
+      <TextLine id="line_0000">
+        <Coords points="0,25 1032,25 1032,104 0,104"/>
+        <Baseline points="0,104 1032,104"/>
+        <TextEquiv>
+          <Unicode>ie pooie estre en lardour dou so</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0001">
+        <Coords points="0,129 1032,129 1032,214 0,214"/>
+        <Baseline points="0,214 1032,214"/>
+        <TextEquiv>
+          <Unicode>de penitences ⁊ de durtez si cõme</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0002">
+        <Coords points="0,239 1032,239 1032,325 0,325"/>
+        <Baseline points="0,325 1032,325"/>
+        <TextEquiv>
+          <Unicode>lour uueilloient pas soffrir</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0003">
+        <Coords points="0,350 1032,350 1032,442 0,442"/>
+        <Baseline points="0,442 1032,442"/>
+        <TextEquiv>
+          <Unicode>lansuigui mout bien de science</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0004">
+        <Coords points="0,467 1032,467 1032,550 0,550"/>
+        <Baseline points="0,550 1032,550"/>
+        <TextEquiv>
+          <Unicode>ala a grẽgoire nazanzene qui e</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0005">
+        <Coords points="0,575 1032,575 1032,653 0,653"/>
+        <Baseline points="0,653 1032,653"/>
+        <TextEquiv>
+          <Unicode>loil.il me sembloit que ie fusse a</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0006">
+        <Coords points="0,678 1032,678 1032,747 0,747"/>
+        <Baseline points="0,747 1032,747"/>
+        <TextEquiv>
+          <Unicode>ie me trauaillasse en tel manie</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0007">
+        <Coords points="0,775 1032,775 1032,833 0,833"/>
+        <Baseline points="0,833 1032,833"/>
+        <TextEquiv>
+          <Unicode>arome.Li peres . s'. ieroisme</Unicode>
+        </TextEquiv>
+      </TextLine>
+      <TextLine id="line_0008">
+        <Coords points="0,858 1032,858 1032,941 0,941"/>
+        <Baseline points="0,941 1032,941"/>
+        <TextEquiv>
+          <Unicode></Unicode>
+        </TextEquiv>
+      </TextLine>
+    </TextRegion>
+  </Page>
+</PcGts>
