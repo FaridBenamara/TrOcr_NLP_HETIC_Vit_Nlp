@@ -26,6 +26,7 @@ Corpus : **CATMuS Medieval** (sous-ensemble français).
 | CER | **14,51 %** · IC95 % [14,19 ; 14,85] | < 15 % | ✅ |
 | WER | 44,28 % | < 25 % | ⚠️ axe d'amélioration |
 | Lignes `needs_review` (seuil 0,70) | 8,9–18,7 % | < 20 % | ✅ |
+| **IoU segmentation** (page réelle, 8 lignes CATMuS) | **0,792** | > 0,75 | ✅ |
 | Baseline sans fine-tuning | 76,7 % | — | ÷5,3 |
 
 **Volet 2 (NLP)** — exécuté sur les **300 lignes réelles** du data contract :
@@ -33,9 +34,11 @@ Corpus : **CATMuS Medieval** (sous-ensemble français).
 | Étape | Chiffre réel |
 |---|---|
 | Lignes corrigées (normalisation + correction guidée par confiance) | 244 / 300 |
-| CER relatif au brut (apport cumulé) | +NFC/règles 0,02 % → +correction **6,80 %** |
-| Entités reconnues (NER par règles, sans modèle fine-tuné) | 139 (PER 127, TITLE 12) |
-| Artefacts | `corpus.tei.xml`, `graphe.graphml`, transcriptions corrigées, synthèse |
+| CER relatif au brut (apport cumulé) | +NFC/règles 0,02 % → +correction **6,80 %** (7,95 % avec MLM) |
+| Entités (NER règles / modèle médiéval pré-entraîné) | 139 (PER 127, TITLE 12) / 10 (9 PER, 1 LOC) |
+| **Fine-tuning NER CamemBERT** (BIO, alignement −100) | loss 1,71→0,19 · **F1 seqeval 0,741** (LOC 0,857 · PER 0,714 · TITLE 0,667) |
+| POS + lemmes (stanza `fro`, ancien français) | 30 lignes annotées (VERB 56, NOUN 47, ADV 37…) |
+| Artefacts | `corpus.tei.xml`, `graphe.graphml`, transcriptions corrigées, POS, NER, synthèse |
 
 ![CER relatif](paper/figures/cer_relatif.png)
 
@@ -145,6 +148,8 @@ experiments/journal.jsonl
 - Éval HTR sur le **test scellé complet (4 135 lignes)** — CER 14,51 %, IC95 % serré.
 - **WER élevé** (43,8 %), cohérent avec le médiéval (une lettre fausse invalide le mot).
 - **Segmentation page entière** = maillon faible (projection) → Kraken BLLA prévu.
-- NER par **gazetteer/règles** par défaut (F1 modeste, assumé) ; fine-tuning CamemBERT médiéval à venir.
+- NER : trois approches livrées (gazetteer/règles, modèle médiéval pré-entraîné, **CamemBERT
+  fine-tuné** F1 0,741) — le modèle pré-entraîné produit des faux positifs sur texte OCR bruité
+  (propagation d'erreurs HTR → NLP, analysée dans l'article) ; le jeu d'annotations reste petit (~200 tokens).
 
 Voir `MODEL_CARD.md`, `CONVENTIONS_TRANSCRIPTION.md`, `CONVENTIONS_NLP.md`, `DATA_SOURCES.md`.

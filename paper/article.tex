@@ -117,6 +117,19 @@ La confiance par ligne est fortement corrélée à l'erreur ($r=-0{,}775$) : rel
 18,7\,\% de lignes signalées capture l'essentiel des erreurs (CER 35,5\,\% sur les
 lignes signalées contre 13,4\,\% sinon).
 
+\paragraph{Segmentation (page réelle).} Sur une page composée de 8 lignes réelles du
+test CATMuS (positions de collage connues servant de référence), la chaîne
+prétraitement + segmentation par projection détecte 9 lignes et atteint un
+\textbf{IoU moyen de 0,792} ($>0{,}75$, seuil du brief atteint) : 7 lignes sur 8
+dépassent 0,80, une ligne est sur-segmentée (IoU 0,41). Le PAGE XML correspondant est
+exporté (compatible eScriptorium).
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.55\linewidth]{figures/segmentation_page.png}
+\caption{Segmentation sur page réelle (lignes CATMuS) : prédictions (traits pleins)
+vs référence (pointillés) — IoU moyen 0,792.}
+\end{figure}
+
 \begin{figure}[h]\centering
 \includegraphics[width=0.49\linewidth]{figures/confiance_hist.png}
 \includegraphics[width=0.49\linewidth]{figures/cer_relatif.png}
@@ -135,15 +148,25 @@ $\rightarrow$ \emph{mere de sun seigneur}).
 morpho-syntaxique cohérente sur 30 lignes : VERB (56), NOUN (47), ADV (37), PRON (30),
 DET (23), ADP (22), ADJ (10).
 
-\paragraph{NER.} Deux approches sont comparées. Le gazetteer/règles est précis mais de
-rappel limité. Le modèle médiéval pré-entraîné
+\paragraph{NER.} Trois approches sont comparées. (1)~Le gazetteer/règles est précis
+mais de rappel limité. (2)~Le modèle médiéval pré-entraîné
 (\texttt{magistermilitum/roberta-multilingual-medieval-ner}) détecte 10 entités
 (9 PER, 1 LOC) sur 300 lignes, mais avec un fort taux de \textbf{faux positifs} :
 il étiquette comme personnes des fragments de mots issus de l'OCR bruité (« O » et
 « rent » extraits de \emph{Orent}, « Il », « Bel », « Souuent »). C'est une
 illustration directe de la \textbf{propagation d'erreurs HTR $\rightarrow$ NLP} :
 un texte bruité produit une NER bruitée. Ce constat, plutôt que masqué, est traité
-comme un résultat qualitatif.
+comme un résultat qualitatif. (3)~Enfin, un \textbf{fine-tuning CamemBERT}
+(token-classification, schéma BIO PER/LOC/TITLE, alignement $-100$ des sous-tokens)
+sur un échantillon annoté manuellement (22 phrases, $\sim$200 tokens) converge
+(loss $1{,}71 \rightarrow 0{,}19$ en 20 époques) et atteint un \textbf{F1 seqeval de
+0,741} sur la validation (LOC 0,857, PER 0,714, TITLE 0,667) --- l'échantillon est
+petit, mais cela valide l'intégralité du pipeline d'entraînement.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.55\linewidth]{figures/ner_loss.png}
+\caption{Fine-tuning NER CamemBERT : courbe de loss (20 époques, lr $5\times10^{-5}$).}
+\end{figure}
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.5\linewidth]{figures/entites_types.png}
@@ -164,9 +187,10 @@ agressive : un lexique curé ou un modèle de langue médiéval amélioreraient 
 
 \section{Conclusion et travaux futurs}
 Le pipeline livre un texte fidèle, localisé et calibré, matière première du volet NLP,
-et une chaîne d'analyse complète jusqu'au TEI. Perspectives : segmentation Kraken BLLA
-et mesure d'IoU, fine-tuning d'un CamemBERT médiéval pour la NER (afin de réduire les
-faux positifs sur texte bruité), et amélioration du WER.
+et une chaîne d'analyse complète jusqu'au TEI, avec une segmentation validée par IoU
+(0,792) et un fine-tuning NER opérationnel (F1 0,741). Perspectives : segmentation
+Kraken BLLA sur pages denses, extension du jeu d'annotations NER à des transcriptions
+bruitées (pour réduire les faux positifs), et amélioration du WER.
 
 \section*{Reproductibilité}
 Code, tests \texttt{pytest} (51 tests), dépendances figées, seed 42 et SHA-256 du
