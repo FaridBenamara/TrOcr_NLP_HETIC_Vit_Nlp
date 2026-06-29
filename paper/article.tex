@@ -30,13 +30,16 @@ générique --- une division du taux d'erreur par 5,3. Le volet linguistique (NL
 JSON validé par schéma, portant par caractère la confiance et des candidats
 alternatifs, et enchaîne : normalisation par règles, correction guidée par la
 confiance (candidats du HTR, lexique, puis modèle de langue masqué CamemBERT et,
-optionnellement, un LLM génératif), reconnaissance d'entités (schéma BIO, gazetteer
-et modèle médiéval pré-entraîné), étiquetage morpho-syntaxique (stanza, ancien
-français), extraction de relations, graphe de connaissances et export TEI. En
-l'absence de vérité terrain sur les manuscrits, nous évaluons l'apport de chaque
-étape par un \emph{CER relatif} entre versions successives. Nous documentons
-franchement les limites, notamment la propagation des erreurs OCR vers l'analyse
-linguistique. Le code, les tests et les données de reproduction sont fournis.
+optionnellement, un LLM génératif), reconnaissance d'entités (schéma BIO : gazetteer,
+modèle médiéval pré-entraîné, et \textbf{fine-tuning CamemBERT} atteignant un
+\textbf{F1 seqeval de 0,741}), étiquetage morpho-syntaxique (stanza, ancien
+français), extraction de relations, graphe de connaissances et export TEI. La
+segmentation, évaluée sur une page composée de lignes réelles, atteint un
+\textbf{IoU de 0,792} ($>0{,}75$). En l'absence de vérité terrain sur les manuscrits,
+nous évaluons l'apport de chaque étape par un \emph{CER relatif} entre versions
+successives. Nous documentons franchement les limites, notamment la propagation des
+erreurs OCR vers l'analyse linguistique. Le code, les tests, le modèle publié sur le
+Hub Hugging Face et les données de reproduction sont fournis.
 \end{abstract}
 
 \section{Introduction}
@@ -107,6 +110,7 @@ Indicateur (test scellé complet, $n{=}4135$) & Valeur & Seuil & Statut\\
 CER & 14,51\,\% (IC $[14{,}19;14{,}85]$) & $<15\,\%$ & atteint\\
 WER & 44,28\,\% & $<25\,\%$ & à améliorer\\
 \texttt{needs\_review} (seuil 0,70) & 8,9--18,7\,\% & $<20\,\%$ & atteint\\
+IoU segmentation (page réelle) & 0,792 & $>0{,}75$ & atteint\\
 Baseline (sans fine-tuning) & 76,7\,\% & --- & référence\\
 \bottomrule
 \end{tabular}
@@ -194,8 +198,10 @@ bruitées (pour réduire les faux positifs), et amélioration du WER.
 
 \section*{Reproductibilité}
 Code, tests \texttt{pytest} (51 tests), dépendances figées, seed 42 et SHA-256 du
-train fournis. Modèle publié sur Hugging Face (lien dans le dépôt). Data contract et
-sorties NLP versionnés.
+train fournis. Modèle publié sur le Hub Hugging Face :
+\url{https://huggingface.co/FaridBenamara/trocr-catmus-french-2026}. Data contract
+(300 et 1\,500 lignes) et sorties NLP (corrections, POS, NER, TEI, graphe) versionnés
+dans le dépôt.
 
 \begin{thebibliography}{9}
 \bibitem{trocr} Li et al., \emph{TrOCR: Transformer-based OCR with Pre-trained Models}, 2021.

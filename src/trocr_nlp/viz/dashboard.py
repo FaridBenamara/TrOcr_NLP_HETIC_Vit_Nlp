@@ -196,9 +196,9 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
     o3.metric(f"À relire (< {seuil_review:.2f})", f"{len(a_relire)} · {taux*100:.1f} %")
     o4.metric("Entités / relations", f"{len(res['entites'])} / {len(res['relations'])}")
 
-    t1, t2, t3, t4 = st.tabs(
+    t1, t2, t3, t4, t5 = st.tabs(
         ["Vue d'ensemble", "Transcriptions & confiance", "Normalisation → correction",
-         "Entités · relations · TEI"]
+         "Entités · relations · TEI", "Évaluations (HTR · segmentation · NER)"]
     )
 
     with t1:
@@ -272,6 +272,80 @@ def rendre() -> None:  # pragma: no cover - UI (testée via la logique pure)
                       for t, e in zip(res["corrige"], res["entites_par_ligne"]) if e][:8]
         if lignes_tei:
             st.code(tei.exporter_tei(lignes_tei).decode("utf-8")[:2500], language="xml")
+
+    with t5:
+        _onglet_evaluations(st)
+
+
+def _onglet_evaluations(st) -> None:  # pragma: no cover - rendu
+    """Onglet « Évaluations » : HTR test complet, segmentation (IoU), NER fine-tuné, POS."""
+    RES = RACINE / "dataset_nlp" / "resultats"
+    FIG = RACINE / "paper" / "figures"
+
+    def _charge(chemin: Path):
+        try:
+            return json.loads(chemin.read_text(encoding="utf-8"))
+        except Exception:
+            return None
+
+    # --- HTR : test scellé complet -------------------------------------------------
+    st.subheader("HTR — test scellé complet (n = 4 135)")
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("CER", "14,51 %", "seuil < 15 % ✔")
+    c2.metric("IC 95 % (bootstrap)", "[14,19 ; 14,85]")
+    c3.metric("WER", "44,28 %", "seuil < 25 %", delta_color="inverse")
+    c4.metric("Baseline sans fine-tuning", "76,7 %", "÷ 5,3")
+
+    # --- Segmentation page réelle ---------------------------------------------------
+    seg = _charge(RES / "segmentation_iou.json")
+    st.markdown("---")
+    st.subheader("Segmentation sur page réelle (lignes CATMuS)")
+    if seg:
+        c1, c2, c3 = st.columns(3)
+        c1.metric("IoU moyen", f"{seg['iou_moyen']:.3f}", "seuil > 0,75 ✔" if seg["atteint"] else "sous le seuil")
+        c2.metric("Lignes détectées / référence", f"{seg['n_detectees']} / {seg['n_reference']}")
+        c3.metric("Deskew appliqué", f"{seg['pretraitement']['deskew_deg']}°")
+        st.bar_chart({f"L{i+1}": v for i, v in enumerate(seg["iou_par_ligne"])})
+    if (FIG / "segmentation_page.png").exists():
+        st.image(str(FIG / "segmentation_page.png"),
+                 caption="Prédictions (traits pleins) vs référence (pointillés)", width=520)
+
+    # --- NER fine-tuné ---------------------------------------------------------------
+    ner_ft = _charge(RES / "ner_finetune.json")
+    st.markdown("---")
+    st.subheader("NER — fine-tuning CamemBERT (BIO, alignement −100)")
+    if ner_ft:
+        c1, c2, c3 = st.columns(3)
+        c1.metric("F1 seqeval (validation)", f"{ner_ft['f1_seqeval_val']:.3f}")
+        c2.metric("Loss finale", f"{ner_ft['loss_finale']:.3f}", f"{ner_ft['epochs']} époques")
+        c3.metric("Échantillon annoté", f"{ner_ft['n_train']} train / {ner_ft['n_val']} val")
+        st.line_chart({"loss (train)": ner_ft["courbe_loss"]})
+    if (FIG / "ner_loss.png").exists():
+        st.image(str(FIG / "ner_loss.png"), width=460)
+
+    # --- NER modèle médiéval pré-entraîné (analyse d'erreurs) -------------------------
+    ner_med = _charge(RES / "ner_medieval_sample.json")
+    if ner_med:
+        st.markdown("---")
+        st.subheader("NER — modèle médiéval pré-entraîné (analyse d'erreurs)")
+        st.caption(f"{ner_med['modele']} · {ner_med['total']} entités sur {ner_med['n_lignes']} lignes — "
+                   "faux positifs fréquents sur texte OCR bruité (propagation d'erreurs HTR → NLP).")
+        exemples = [
+            {"ligne": item["texte"][:60], "entités": ", ".join(f"{e['texte']}→{e['type']}({e['score']})" for e in item["entites"])}
+            for item in ner_med.get("lignes_avec_entites", [])[:10]
+        ]
+        if exemples:
+            st.dataframe(exemples, use_container_width=True)
+
+    # --- POS ---------------------------------------------------------------------------
+    pos = _charge(RES / "pos_sample.json")
+    if pos:
+        st.markdown("---")
+        st.subheader("POS + lemmes — stanza (ancien français `fro`)")
+        st.caption(f"{pos['n_lignes']} lignes annotées · modèle {pos['langue']}")
+        st.bar_chart(pos["distribution_upos"])
+        ex = pos["lignes"][0]
+        st.code("  ".join(f"{t['texte']}/{t['upos']}" for t in ex["tokens"][:14]), language=None)
 
 
 def _dessiner_graphe(entites, rels, plt, st):  # pragma: no cover - rendu
