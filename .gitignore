@@ -24,6 +24,7 @@ env/
 ckpts/
 ckpts_r32/
 trocr-fr-lora*/
+models/
 
 # Données volumineuses / caches
 .cache/

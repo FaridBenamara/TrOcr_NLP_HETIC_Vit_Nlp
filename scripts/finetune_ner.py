@@ -112,9 +112,16 @@ def main() -> int:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # Sauvegarde du modèle fine-tuné (publiable sur le Hub Hugging Face).
+    dossier_modele = RACINE / "models" / "camembert-ner-medieval"
+    dossier_modele.mkdir(parents=True, exist_ok=True)
+    model.save_pretrained(dossier_modele)
+    tok.save_pretrained(dossier_modele)
+
     print(f"\n\nFine-tuning terminé. loss {pertes[0]:.3f} -> {pertes[-1]:.3f} | F1 seqeval (val) = {f1:.3f}")
     print(rapport)
     print("Figures/artefacts :", FIG / "ner_loss.png", "|", p)
+    print("Modèle sauvegardé :", dossier_modele)
     return 0
 
 
