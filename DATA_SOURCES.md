@@ -19,4 +19,5 @@
 
 ## À finaliser avant rendu
 - [ ] Licence exacte de CATMuS et des manuscrits réutilisés.
-- [x] Modèle publié : <https://huggingface.co/FaridBenamara/trocr-catmus-french-2026>
+- [x] Modèle HTR publié : <https://huggingface.co/FaridBenamara/trocr-catmus-french-2026>
+- [x] Modèle NER publié : <https://huggingface.co/FaridBenamara/camembert-ner-medieval-2026>
