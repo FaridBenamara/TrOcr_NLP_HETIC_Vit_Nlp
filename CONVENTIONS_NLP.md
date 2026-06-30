@@ -59,11 +59,15 @@ générative **LLM** (`--llm gemini` / `anthropic`) est disponible pour les cas 
 Classes : **PER, LOC, DATE, ORG, TITLE**. `TITLE` capture les titres de dignité
 (roi, conte, dux, evesque…) fréquents dans les textes médiévaux.
 
-- Mode par défaut : **gazetteer + règles** (`annoter_bio`) — tourne sans modèle, valide
-  le pipeline (F1 modeste, assumé).
-- Mode avancé : **CamemBERT médiéval** fine-tuné. L'**alignement des labels sur les
-  sous-tokens** est le point critique : `-100` pour les word-pieces de continuation
-  (`aligner_labels_sous_tokens`). Évaluation `seqeval` (F1 micro + par type).
+Trois modes, tous **exécutés** sur le corpus :
+- **Gazetteer + règles** (`annoter_bio`) — sans modèle, précis mais rappel limité.
+- **Modèle médiéval pré-entraîné** (`charger_ner_medieval`, magistermilitum) — rappel plus
+  large mais faux positifs sur texte OCR bruité (analyse d'erreurs dans l'article).
+- **Fine-tuning CamemBERT** (`scripts/finetune_ner.py`) — BIO PER/LOC/TITLE sur ~200 tokens
+  annotés (`dataset_nlp/ner_annotations.json`), **alignement `-100`** des word-pieces de
+  continuation (le point critique), évaluation **seqeval** : **F1 0,741** (LOC 0,857,
+  PER 0,714, TITLE 0,667), courbe de loss dans `paper/figures/ner_loss.png`.
+  Modèle publié : <https://huggingface.co/FaridBenamara/camembert-ner-medieval-2026>.
 
 ## 4. Relations, graphe, TEI
 

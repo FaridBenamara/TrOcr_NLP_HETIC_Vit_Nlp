@@ -9,5 +9,6 @@ pdflatex article.tex && pdflatex article.tex   # 2 passes (références)
 ```
 Ou coller le source dans Overleaf. Aucune classe externe requise (article standard).
 
-**Statut : en cours** — à compléter au fil des runs (figures de calibration, courbes
-d'apprentissage, ablations, exemples de transcriptions en annexe).
+**Statut : complet** — résultats sur le test scellé complet (CER 14,51 %), segmentation
+IoU 0,792, fine-tuning NER (F1 0,741), 5 figures générées depuis les vraies données
+(`make_figures.py`, `finetune_ner.py`, `eval_segmentation.py`), annexes incluses.

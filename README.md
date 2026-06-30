@@ -60,6 +60,8 @@ Deux passes de correction avancée sont opérationnelles (« règles d'abord, IA
 python -m venv .venv && source .venv/bin/activate      # (Windows : .venv\Scripts\activate)
 pip install -e ".[dev,nlp]"     # cœur CPU + tests + NLP (POS, seqeval)
 pip install -e ".[train]"       # + TrOCR/LoRA (transformers 4.46.3, datasets 3.1.0, peft…)
+pip install -e ".[viz]"         # + dashboard Streamlit
+pip install -e ".[llm]"         # + correction générative (Claude/Gemini/OpenAI, clé via .env)
 pip install -e ".[kraken]"      # + segmentation Kraken BLLA (optionnel)
 ```
 
@@ -121,15 +123,21 @@ pytest -q
 ```
 src/trocr_nlp/
   htr/     preprocessing · segmentation · metrics · data · data_contract · model · page_xml
-  nlp/     normalize · lexicon · correction · ner · pos · relations · graph · tei · evaluate_relative · pipeline
+  nlp/     normalize · lexicon · correction · llm_correction · ner · pos · relations · graph · tei · evaluate_relative · pipeline
   cli/     run_htr (trocr) · run_nlp (trocr-nlp)
+  viz/     dashboard Streamlit (5 onglets, dont Évaluations)
+scripts/                publish_hf.py · finetune_ner.py · eval_segmentation.py
 configs/config.yaml     configuration unique (repro)
 schemas/                data_contract.schema.json (jsonschema)
-tests/                  suite pytest (HTR + NLP + intégration)
-dataset_nlp/            data contract + gazetteer d'exemple
-paper/                  article scientifique (LaTeX)
+tests/                  suite pytest (HTR + NLP + dashboard + intégration)
+data/lignes_catmus/     8 lignes réelles CATMuS (éval segmentation)
+dataset_nlp/            data contract réel (300 lignes) + annotations NER + resultats/ (corrections, POS, NER, TEI, graphe, IoU)
+segmentations/          PAGE XML (pages segmentées)
+huggingface/            model cards publiées (HTR + NER)
+paper/                  article scientifique (LaTeX + figures générées)
 experiments/journal.jsonl
 ```
+> Les poids des modèles ne sont pas dans git : ils sont publiés sur Hugging Face (liens ci-dessus).
 
 ## Reproductibilité
 
@@ -150,7 +158,8 @@ experiments/journal.jsonl
 
 - Éval HTR sur le **test scellé complet (4 135 lignes)** — CER 14,51 %, IC95 % serré.
 - **WER élevé** (43,8 %), cohérent avec le médiéval (une lettre fausse invalide le mot).
-- **Segmentation page entière** = maillon faible (projection) → Kraken BLLA prévu.
+- **Segmentation** : IoU **0,792** mesuré sur page réelle (> 0,75 ✔), mais la projection
+  sur-segmente les pages denses (1 ligne sur 8 à IoU 0,41) → Kraken BLLA pour les cas difficiles.
 - NER : trois approches livrées (gazetteer/règles, modèle médiéval pré-entraîné, **CamemBERT
   fine-tuné** F1 0,741) — le modèle pré-entraîné produit des faux positifs sur texte OCR bruité
   (propagation d'erreurs HTR → NLP, analysée dans l'article) ; le jeu d'annotations reste petit (~200 tokens).
