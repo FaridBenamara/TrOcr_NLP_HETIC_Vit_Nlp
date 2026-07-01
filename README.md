@@ -134,6 +134,7 @@ data/lignes_catmus/     8 lignes réelles CATMuS (éval segmentation)
 dataset_nlp/            data contract réel (300 lignes) + annotations NER + resultats/ (corrections, POS, NER, TEI, graphe, IoU)
 segmentations/          PAGE XML (pages segmentées)
 huggingface/            model cards publiées (HTR + NER)
+notebooks/              exécutions Colab A100 versionnées AVEC leurs sorties (entraînement + test complet)
 paper/                  article scientifique (LaTeX + figures générées)
 experiments/journal.jsonl
 ```
@@ -144,6 +145,11 @@ experiments/journal.jsonl
 `seed = 42` partout (`trocr_nlp.htr.seeds.fixer_seeds`), dépendances figées
 (`pyproject.toml` / `requirements.txt`), **SHA-256 du train** scellé :
 `11a7b277d73e53c540aba23fdd2f7533ea7068f790e16e4699a5d69fcc87c26c`.
+
+**Preuves d'exécution GPU** : les notebooks Colab (A100) sont versionnés **avec leurs
+sorties** dans [`notebooks/`](notebooks/) — entraînement LoRA (~50 min) et évaluation
+sur le test scellé complet (CER 14,51 % visible dans les cellules). Voir
+`notebooks/README.md` pour le détail de chaque run.
 
 ## Organisation de l'équipe
 
