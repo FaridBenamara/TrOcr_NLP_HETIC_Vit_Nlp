@@ -59,13 +59,29 @@ NER / POS / relations / graphe / TEI ; (v)~une méthodologie d'évaluation relat
 sans vérité terrain et une analyse d'erreurs de la propagation OCR $\rightarrow$ NLP.
 
 \section{État de l'art}
-Deux familles d'architectures HTR dominent : les moteurs CTC/CRNN (Kraken) et les
-transformeurs encodeur–décodeur (TrOCR). Les corpus médiévaux de référence (CREMMA,
-CATMuS) fournissent des lignes transcrites normalisées. Les métriques usuelles sont
-le CER et le WER, complétées d'intervalles de confiance par bootstrap et du test de
-McNemar pour comparer deux variantes. Côté NLP historique, CamemBERT et ses variantes
-médiévales (D'AlemBERT) servent à la normalisation contextuelle et à la NER ; stanza
-fournit l'analyse morpho-syntaxique de l'ancien et du moyen français.
+\paragraph{Architectures HTR.} Deux familles dominent : les moteurs CTC/CRNN, dont
+Kraken~\cite{kraken} est le représentant de référence en humanités numériques (couplé
+à la plateforme d'annotation eScriptorium~\cite{escriptorium}), et les transformeurs
+encodeur--décodeur, dont TrOCR~\cite{trocr} qui associe un encodeur visuel
+ViT~\cite{vit} à un décodeur de langue pré-entraîné. L'adaptation de rang faible
+(LoRA)~\cite{lora} permet de spécialiser ces grands modèles en n'entraînant qu'une
+fraction des paramètres, ce qui réduit le coût et le sur-apprentissage sur des corpus
+de taille moyenne.
+\paragraph{Corpus et écosystème.} Les corpus médiévaux ouverts structurent le domaine :
+CREMMA pour l'ancien français, le catalogue mutualisé HTR-United~\cite{htrunited}, et
+surtout CATMuS Medieval~\cite{catmus}, qui fédère plus de 160\,000 lignes transcrites
+selon des conventions unifiées, du VIII\textsuperscript{e} au
+XVII\textsuperscript{e} siècle.
+\paragraph{Évaluation.} Les métriques usuelles sont le CER et le WER, complétées
+d'intervalles de confiance par ré-échantillonnage bootstrap~\cite{bootstrap} et du test
+de McNemar~\cite{mcnemar} pour comparer deux variantes appariées. Le prétraitement
+documentaire s'appuie classiquement sur la binarisation adaptative de
+Sauvola~\cite{sauvola}, robuste aux fonds non uniformes des documents anciens.
+\paragraph{NLP historique.} CamemBERT~\cite{camembert} et sa variante pré-moderne
+D'AlemBERT~\cite{dalembert} servent à la normalisation contextuelle et à la
+reconnaissance d'entités ; le schéma d'annotation BIO est hérité des campagnes
+CoNLL~\cite{conll} ; stanza~\cite{stanza} fournit l'analyse morpho-syntaxique de
+l'ancien français (treebank SRCMF).
 
 \section{Données}
 CATMuS Medieval, filtré sur le français (fichiers \texttt{L-Fre*}), splits officiels :
@@ -73,18 +89,19 @@ CATMuS Medieval, filtré sur le français (fichiers \texttt{L-Fre*}), splits off
 les abréviations (et tironien, tilde nasal) sont conservées, l'encodage est normalisé
 en Unicode NFC. Le train est scellé par un hachage SHA-256
 (\texttt{11a7b277\ldots c26c}) ; toutes les évaluations utilisent le test scellé,
-jamais vu pendant le développement. \textbf{Biais de représentation} :
-sur-représentation des XIIIe--XVe siècles et de l'écriture \emph{Textualis}, d'où une
-fiabilité moindre sur les écritures rares et les XIe--XIIe siècles.
+jamais vu pendant le développement. Les biais de représentation du corpus et leurs
+conséquences sont analysés en section~\ref{sec:ethique}.
 
 \section{Méthodes}
 \paragraph{Prétraitement.} Correction d'inclinaison par maximisation de la variance
-du profil horizontal, CLAHE (contraste local), binarisation de Sauvola (adaptée aux
-fonds anciens non uniformes où un seuil global échoue).
-\paragraph{Segmentation.} Lignes par projection horizontale (repli) ou Kraken BLLA
-(baselines et polygones de qualité), exportées en PAGE XML compatible eScriptorium.
-\paragraph{HTR.} \texttt{trocr-base-handwritten} (encodeur ViT + décodeur) adapté par
-LoRA ($r=16$, $\alpha=32$, cibles \texttt{query/value/q\_proj/v\_proj}) : seulement
+du profil horizontal, CLAHE (contraste local), binarisation de Sauvola~\cite{sauvola}
+(adaptée aux fonds anciens non uniformes où un seuil global échoue).
+\paragraph{Segmentation.} Lignes par projection horizontale (repli) ou Kraken
+BLLA~\cite{kraken} (baselines et polygones de qualité), exportées en PAGE XML
+compatible eScriptorium~\cite{escriptorium}.
+\paragraph{HTR.} \texttt{trocr-base-handwritten}~\cite{trocr} (encodeur ViT~\cite{vit}
++ décodeur) adapté par
+LoRA~\cite{lora} ($r=16$, $\alpha=32$, cibles \texttt{query/value/q\_proj/v\_proj}) : seulement
 \textbf{0,63\,\%} des paramètres (2,1\,M / 336\,M) sont entraînés, 3 époques,
 \texttt{lr}~$10^{-4}$, bf16, sur une A100 ($\sim$50~min). On ne partage que
 l'adaptateur ($\sim$8~Mo), le modèle de base étant public.
@@ -93,10 +110,11 @@ l'adaptateur ($\sim$8~Mo), le modèle de base étant public.
 \texttt{needs\_review} calibré (seuil 0,70). Le document est validé par un schéma JSON.
 \paragraph{NLP.} Normalisation par règles (NFC, u/v, i/j, s long, abréviations) ;
 correction guidée par la confiance (candidats caractère validés par le lexique, puis
-correction lexicale re-scorée par un MLM \textbf{CamemBERT}, et enfin une passe
-générative \textbf{LLM} optionnelle) ; NER (schéma BIO PER/LOC/DATE/ORG/TITLE, par
-gazetteer/règles \emph{et} par un modèle médiéval pré-entraîné, alignement $-100$ des
-sous-tokens) ; POS et lemmes (\textbf{stanza}, modèle ancien français \texttt{fro}) ;
+correction lexicale re-scorée par un MLM \textbf{CamemBERT}~\cite{camembert}, et enfin
+une passe générative \textbf{LLM} optionnelle) ; NER (schéma BIO~\cite{conll}
+PER/LOC/DATE/ORG/TITLE, par gazetteer/règles, par un modèle médiéval pré-entraîné,
+\emph{et} par fine-tuning CamemBERT, avec alignement $-100$ des sous-tokens) ; POS et
+lemmes (\textbf{stanza}~\cite{stanza}, modèle ancien français \texttt{fro}) ;
 relations par règles lexico-syntaxiques ; graphe NetworkX ; export TEI.
 
 \section{Résultats}
@@ -133,6 +151,22 @@ exporté (compatible eScriptorium).
 \caption{Segmentation sur page réelle (lignes CATMuS) : prédictions (traits pleins)
 vs référence (pointillés) — IoU moyen 0,792.}
 \end{figure}
+
+\paragraph{Analyse des erreurs résiduelles.} Les confusions dominantes portent sur des
+lettres visuellement proches en \emph{Textualis} : $c \leftrightarrow e$,
+$n \leftrightarrow u$, $i \leftrightarrow l$ (ex. \emph{creature} $\rightarrow$
+\emph{cieratur}, annexe~A), ainsi que sur la sur-génération de fragments sur les
+lignes très courtes (numéros de feuillets, lettrines), que le drapeau
+\texttt{needs\_review} capture efficacement : les lignes signalées concentrent un CER
+de 35,5\,\% contre 13,4\,\% pour les lignes non signalées. Le WER élevé s'explique
+mécaniquement : en moyen français, une seule substitution de caractère invalide le mot
+entier, et l'absence d'orthographe normalisée interdit toute correction par
+dictionnaire moderne.
+
+\paragraph{Data contract livré.} Deux jeux sont produits et validés par le schéma
+JSON : 300 lignes (démonstrations NLP) et un jeu élargi de \textbf{1\,500 lignes}
+(taux \texttt{needs\_review} de 8,9\,\% au seuil 0,70), chacun portant polygones,
+confiances par caractère et candidats alternatifs.
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.49\linewidth]{figures/confiance_hist.png}
@@ -178,16 +212,58 @@ petit, mais cela valide l'intégralité du pipeline d'entraînement.
 \end{figure}
 
 \section{Discussion}
-Le maillon faible n'est pas le HTR mais la segmentation page-entière (la projection se
-dégrade sur les fonds denses), d'où le passage prévu à Kraken BLLA. Le WER élevé est
-cohérent avec le médiéval (une lettre fausse invalide le mot). L'encodeur visuel
-généralise au-delà du français (lecture partielle de gothique allemande sur le Codex
-Manesse), signe d'une séparation perception/langue. La faiblesse du NER par modèle
-tient à l'écart de distribution : les modèles médiévaux sont entraînés sur du texte
-propre, alors que notre entrée est bruitée ; corriger avant d'annoter atténue le
-problème, mais un fine-tuning sur la distribution bruitée serait requis pour une NER
-fiable. Enfin, la correction lexicale non supervisée (lexique auto-construit) est
-agressive : un lexique curé ou un modèle de langue médiéval amélioreraient la précision.
+\paragraph{Le maillon faible est la segmentation, pas le HTR.} Sur lignes bien
+segmentées le CER est de 14,5\,\% ; sur une page découpée grossièrement il se dégrade
+fortement. La projection atteint 0,792 d'IoU sur page régulière mais sur-segmente les
+mises en page denses (une ligne sur huit à 0,41), d'où le recours à Kraken BLLA pour
+les cas difficiles.
+\paragraph{Généralisation visuelle.} L'encodeur généralise au-delà du français :
+sur le Codex Manesse (gothique allemande, jamais vue), le modèle lit partiellement
+le texte (\emph{\ldots der \ldots ogelweide} pour \emph{von der Vogelweide}) — les
+erreurs proviennent du décodeur, entraîné sur du français. C'est une illustration
+concrète de la séparation perception visuelle / modèle de langue.
+\paragraph{Propagation d'erreurs HTR $\rightarrow$ NLP.} La faiblesse du NER par
+modèle pré-entraîné tient à l'écart de distribution : entraîné sur du texte propre, il
+étiquette des fragments d'OCR comme entités. Corriger avant d'annoter atténue le
+problème ; notre fine-tuning valide le pipeline, mais un jeu d'annotations construit
+sur des \emph{transcriptions bruitées} serait requis pour une NER robuste en
+production.
+\paragraph{Limites assumées.} (i)~WER à 44\,\% (au-dessus du seuil de 25\,\%) —
+conséquence directe du CER en l'absence d'orthographe normalisée ; (ii)~correction
+lexicale non supervisée agressive (lexique auto-construit sur la sortie HTR) — un
+lexique curé ou un modèle de langue médiéval amélioreraient la précision ;
+(iii)~comparaison $r{=}16$ vs $r{=}32$ (test de McNemar) préparée mais non exécutée ;
+(iv)~accord inter-annotateurs (IAA) non mesuré (protocole proposé en
+section~\ref{sec:ethique}) ; (v)~sorties sur manuscrits Gallica non vus limitées au
+test qualitatif du Codex Manesse.
+
+\section{Éthique et biais de représentation}
+\label{sec:ethique}
+\paragraph{Biais du corpus.} CATMuS français concentre : (i)~un \textbf{biais
+temporel} — pic aux XIII\textsuperscript{e}--XV\textsuperscript{e} siècles, très peu
+de XI\textsuperscript{e}--XII\textsuperscript{e} ; (ii)~un \textbf{biais
+paléographique} — l'écriture livresque \emph{Textualis} domine largement les mains
+cursives et documentaires ; (iii)~un \textbf{biais de collection} — les images
+proviennent majoritairement des fonds BnF, sur-représentant la production
+institutionnelle parisienne au détriment des \emph{scriptae} régionales ;
+(iv)~un \textbf{biais social} — les manuscrits conservés émanent de copistes
+professionnels et d'institutions ; les mains occasionnelles, féminines ou vernaculaires
+sont quasi absentes de la vérité terrain.
+\paragraph{Conséquences mesurables.} Le modèle est plus fiable sur les profils
+dominants : les erreurs se concentrent sur les écritures rares, les lignes courtes et
+les zones dégradées. Risque aval : une correction lexicale apprise sur la distribution
+dominante peut « normaliser » silencieusement des variantes dialectales légitimes —
+notre choix semi-diplomatique (abréviations et graphies conservées, correction
+optionnelle et traçable) limite cet effet d'écrasement.
+\paragraph{Recommandations concrètes.} (1)~reporter les métriques \emph{par siècle et
+par type d'écriture}, pas seulement en global ; (2)~cibler la collecte de vérité
+terrain sur les mains sous-représentées via l'écosystème HTR-United~\cite{htrunited} ;
+(3)~mesurer l'\textbf{IAA} : faire transcrire 50 lignes du test par deux annotateurs
+indépendants et reporter le CER inter-annotateurs comme plafond de performance —
+protocole défini, à exécuter ; (4)~publier systématiquement les model cards avec
+limitations (fait pour nos deux modèles) ; (5)~maintenir la relecture humaine guidée
+par la confiance (\texttt{needs\_review}) avant tout usage savant des transcriptions,
+afin qu'aucune erreur silencieuse ne se propage dans la recherche en aval.
 
 \section{Conclusion et travaux futurs}
 Le pipeline livre un texte fidèle, localisé et calibré, matière première du volet NLP,
@@ -204,13 +280,38 @@ train fournis. Modèles publiés sur le Hub Hugging Face : HTR
 (300 et 1\,500 lignes) et sorties NLP (corrections, POS, NER, TEI, graphe) versionnés
 dans le dépôt.
 
-\begin{thebibliography}{9}
-\bibitem{trocr} Li et al., \emph{TrOCR: Transformer-based OCR with Pre-trained Models}, 2021.
-\bibitem{lora} Hu et al., \emph{LoRA: Low-Rank Adaptation of Large Language Models}, 2021.
-\bibitem{catmus} Clérice et al., \emph{CATMuS Medieval}, 2024.
-\bibitem{kraken} Kiessling, \emph{Kraken: a universal HTR engine}, 2019.
-\bibitem{camembert} Martin et al., \emph{CamemBERT: a Tasty French Language Model}, 2020.
-\bibitem{stanza} Qi et al., \emph{Stanza: A Python NLP Toolkit for Many Human Languages}, 2020.
+\begin{thebibliography}{13}
+\bibitem{trocr} Li, M., Lv, T., Chen, J., et al. \emph{TrOCR: Transformer-based
+Optical Character Recognition with Pre-trained Models}. AAAI, 2023 (arXiv:2109.10282).
+\bibitem{vit} Dosovitskiy, A., Beyer, L., Kolesnikov, A., et al. \emph{An Image is
+Worth 16x16 Words: Transformers for Image Recognition at Scale}. ICLR, 2021.
+\bibitem{lora} Hu, E., Shen, Y., Wallis, P., et al. \emph{LoRA: Low-Rank Adaptation
+of Large Language Models}. ICLR, 2022 (arXiv:2106.09685).
+\bibitem{kraken} Kiessling, B. \emph{Kraken --- an Universal Text Recognizer for the
+Humanities}. Digital Humanities, 2019.
+\bibitem{escriptorium} Kiessling, B., Stökl Ben Ezra, D., Miller, M. T.
+\emph{eScriptorium: An Open Source Platform for Historical Document Analysis}.
+ICDAR Workshops (OST), 2019.
+\bibitem{catmus} Clérice, T., Pinche, A., Vlachou-Efstathiou, M., et al.
+\emph{CATMuS Medieval: A Multilingual Large-Scale Cross-Century Dataset in Latin
+Script for Handwritten Text Recognition}. ICDAR, 2024.
+\bibitem{htrunited} Chagué, A., Clérice, T. \emph{HTR-United : mutualisons la vérité
+de terrain !} Humanistica, 2022.
+\bibitem{sauvola} Sauvola, J., Pietikäinen, M. \emph{Adaptive Document Image
+Binarization}. Pattern Recognition, 33(2), 2000.
+\bibitem{camembert} Martin, L., Muller, B., Ortiz Suárez, P. J., et al.
+\emph{CamemBERT: a Tasty French Language Model}. ACL, 2020.
+\bibitem{dalembert} Gabay, S., Ortiz Suárez, P. J., Bartz, A., et al. \emph{From FreEM
+to D'AlemBERT: a Large Corpus and a Language Model for Early Modern French}. LREC, 2022.
+\bibitem{stanza} Qi, P., Zhang, Y., Zhang, Y., Bolton, J., Manning, C. D.
+\emph{Stanza: A Python Natural Language Processing Toolkit for Many Human Languages}.
+ACL (demo), 2020.
+\bibitem{conll} Tjong Kim Sang, E. F., De Meulder, F. \emph{Introduction to the
+CoNLL-2003 Shared Task: Language-Independent Named Entity Recognition}. CoNLL, 2003.
+\bibitem{bootstrap} Efron, B. \emph{Bootstrap Methods: Another Look at the Jackknife}.
+The Annals of Statistics, 7(1), 1979.
+\bibitem{mcnemar} McNemar, Q. \emph{Note on the Sampling Error of the Difference
+Between Correlated Proportions or Percentages}. Psychometrika, 12(2), 1947.
 \end{thebibliography}
 
 \appendix
