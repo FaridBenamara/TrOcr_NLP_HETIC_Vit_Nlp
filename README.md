@@ -7,6 +7,10 @@ du **pixel au sens** : image de manuscrit → transcription localisée et calibr
 Projet **MD5** — Master Data/IA, HETIC — Modules *Vision par ordinateur* + *NLP*.
 Corpus : **CATMuS Medieval** (sous-ensemble français).
 
+📄 **Article : [`Rapport_Scientifique.pdf`](Rapport_Scientifique.pdf)** (source LaTeX dans [`paper/`](paper/)) ·
+🤗 Modèles : [HTR](https://huggingface.co/FaridBenamara/trocr-catmus-french-2026) · [NER](https://huggingface.co/FaridBenamara/camembert-ner-medieval-2026) ·
+📦 Data contracts : [`dataset_nlp.json`](dataset_nlp/dataset_nlp.json) (300 l.) & [`dataset_nlp_full.json`](dataset_nlp/dataset_nlp_full.json) (1 500 l., validés jsonschema)
+
 ```
  Volet 1 — CV / HTR                                Volet 2 — NLP
  ┌───────────┐  ┌──────────────┐  ┌──────────┐     ┌───────────────┐  ┌──────────────┐
