@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "corpus": "Gallica (BnF) — manuscrit non vu",
+    "langue": "French",
+    "modele": "trocr-fr-lora (r=16)",
+    "systeme_coordonnees": {
+      "origine": "haut-gauche",
+      "unite": "pixels"
+    },
+    "seuil_needs_review": 0.7,
+    "train_sha256": "11a7b277d73e53c540aba23fdd2f7533ea7068f790e16e4699a5d69fcc87c26c"
+  },
+  "lignes": [
+    {
+      "id": "line_00000",
+      "image_source": "Gallica (BnF) — gallica_page.jpg",
+      "texte": ".",
+      "polygone": [
+        [
+          0,
+          20
+        ],
+        [
+          401,
+          20
+        ],
+        [
+          401,
+          468
+        ],
+        [
+          0,
+          468
+        ]
+      ],
+      "baseline": null,
+      "confiance": 0.2837,
+      "confiance_char": [
+        0.2837
+      ],
+      "candidats_char": [
+        [
+          ".",
+          "La"
+        ]
+      ],
+      "needs_review": true,
+      "metadonnees": {
+        "source": "gallica",
+        "non_vu": true,
+        "verite_terrain": false
+      }
+    }
+  ],
+  "volet2": {
+    "corrige": [
+      "."
+    ],
+    "courbe_cer_relative": [
+      {
+        "version": "brut",
+        "cer_vs_brut": 0.0,
+        "cer_vs_precedent": 0.0
+      },
+      {
+        "version": "normalise",
+        "cer_vs_brut": 0.0,
+        "cer_vs_precedent": 0.0
+      },
+      {
+        "version": "corrige",
+        "cer_vs_brut": 0.0,
+        "cer_vs_precedent": 0.0
+      }
+    ]
+  }
+}
