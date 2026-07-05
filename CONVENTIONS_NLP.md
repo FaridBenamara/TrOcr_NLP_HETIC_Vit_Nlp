@@ -69,6 +69,20 @@ Trois modes, tous **exécutés** sur le corpus :
   PER 0,714, TITLE 0,667), courbe de loss dans `paper/figures/ner_loss.png`.
   Modèle publié : <https://huggingface.co/FaridBenamara/camembert-ner-medieval-2026>.
 
+## 3 bis. POS : pourquoi `fro` et pas `frm` ?
+Le brief suggère stanza `frm` (moyen français) ; notre corpus (pic XIIIᵉ s.) relève de
+l'**ancien français**, pour lequel stanza fournit le modèle **`fro`** (treebank SRCMF),
+plus adapté et testé avec succès (`charger_pipeline` retombe sur `tokenize,pos` si la
+lemmatisation manque pour une langue).
+
+## 3 ter. EDA et courbe CER par règle (brief §1–2)
+`scripts/eda_contract.py` produit `dataset_nlp/resultats/eda.json` : longueur
+moyenne/médiane des lignes, distribution des confiances, taux `needs_review`,
+**abréviations résiduelles** (0 sur les 300 lignes — la sortie TrOCR est déjà largement
+développée), et le **CER relatif après chaque règle** (NFC 0 % → u/v 0,009 % → i/j
+0,017 % → correction 6,80 %) : les règles sont quasi neutres sur la sortie du modèle,
+l'essentiel de l'apport vient de la correction guidée — constat documenté.
+
 ## 4. Relations, graphe, TEI
 
 - **Relations** : règles lexico-syntaxiques (verbe déclencheur entre deux entités →

@@ -1,0 +1,52 @@
+{
+  "n_lignes": 300,
+  "longueur_moyenne": 38.8,
+  "longueur_mediane": 42.0,
+  "longueur_min_max": [
+    1,
+    57
+  ],
+  "confiance_moyenne": 0.758,
+  "confiance_mediane": 0.779,
+  "taux_needs_review": 0.187,
+  "abreviations_residuelles_total": 0,
+  "abreviations_par_ligne_moyenne": 0,
+  "lignes_avec_abreviations": 0,
+  "courbe_cer_par_regle": [
+    {
+      "etape": "brut",
+      "cer_vs_brut_pct": 0.0,
+      "apport_propre_pct": 0.0
+    },
+    {
+      "etape": "+NFC",
+      "cer_vs_brut_pct": 0.0,
+      "apport_propre_pct": 0.0
+    },
+    {
+      "etape": "+u/v",
+      "cer_vs_brut_pct": 0.009,
+      "apport_propre_pct": 0.009
+    },
+    {
+      "etape": "+i/j",
+      "cer_vs_brut_pct": 0.017,
+      "apport_propre_pct": 0.009
+    },
+    {
+      "etape": "+s_long",
+      "cer_vs_brut_pct": 0.017,
+      "apport_propre_pct": 0.0
+    },
+    {
+      "etape": "+espaces",
+      "cer_vs_brut_pct": 0.017,
+      "apport_propre_pct": 0.0
+    },
+    {
+      "etape": "+correction",
+      "cer_vs_brut_pct": 6.798,
+      "apport_propre_pct": 6.789
+    }
+  ]
+}
